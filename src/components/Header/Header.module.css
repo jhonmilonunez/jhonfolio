@@ -3,7 +3,8 @@
   top: 0;
   z-index: 50;
   background: var(--cream-bg);
-  border-bottom: 1px solid var(--hairline);
+  border-top: 2px solid var(--accent-deep);
+  border-bottom: 1px solid var(--hairline-12);
 }
 
 .inner {
@@ -14,75 +15,69 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 28px;
 }
 
 .wordmark {
-  font: 600 1.55rem/1 var(--font-display);
-  color: var(--accent-deep);
-  letter-spacing: -0.01em;
+  font: 500 1.6rem/1 var(--font-display);
+  color: var(--ink);
+  letter-spacing: 0.005em;
   white-space: nowrap;
 }
 
 .nav {
   display: flex;
-  align-items: center;
-  gap: clamp(10px, 2vw, 18px);
+  align-items: baseline;
+  gap: clamp(16px, 3vw, 32px);
   flex-wrap: wrap;
   justify-content: flex-end;
 }
 
-.sep {
-  font: 400 0.82rem/1 var(--font-mono);
-  color: #c4b5a0;
-}
-
+/* Serif, lowercase link with a mono section number — masthead style. */
 .link {
-  font: 600 0.95rem/1 var(--font-body);
-  color: var(--muted-3);
   display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 2px;
-  transition: color 0.25s ease;
+  align-items: baseline;
+  gap: 8px;
+  font: 500 1.02rem/1 var(--font-display);
+  color: var(--ink-body);
+  letter-spacing: 0.015em;
+  text-transform: lowercase;
+  padding-bottom: 3px;
+  border-bottom: 2px solid transparent;
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .link:hover {
-  color: var(--accent-deep);
+  color: var(--ink);
 }
 
-.dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  opacity: 0;
-  transform: scale(0.4);
-  transition:
-    opacity 0.25s ease,
-    transform 0.25s ease;
+.num {
+  font: 600 0.68rem/1 var(--font-mono);
+  color: var(--accent);
+  letter-spacing: 0.04em;
 }
 
 .active {
-  color: var(--accent-deep);
-  font-weight: 700;
-}
-
-.active .dot {
-  opacity: 1;
-  transform: scale(1);
+  color: var(--ink);
+  border-bottom-color: var(--accent);
 }
 
 @media (max-width: 560px) {
+  .inner {
+    height: auto;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    gap: 12px 18px;
+    flex-wrap: wrap;
+  }
+
   .wordmark {
-    font-size: 1.2rem;
+    font-size: 1.25rem;
   }
 
   .link {
-    font-size: 0.85rem;
-  }
-
-  .sep {
-    display: none;
+    font-size: 0.95rem;
   }
 }

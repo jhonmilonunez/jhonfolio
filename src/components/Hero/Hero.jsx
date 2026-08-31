@@ -21,7 +21,7 @@ function Hero() {
               See my work
             </a>
             <a
-              href="/resume/Nunez_JhonMilo_resume_June2026.pdf"
+              href="/resume/Nunez_JhonMilo_resume_August2026.pdf"
               download
               className={styles.secondary}
             >

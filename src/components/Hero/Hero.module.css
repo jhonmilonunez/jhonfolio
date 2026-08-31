@@ -1,6 +1,7 @@
 .hero {
   scroll-margin-top: 84px;
-  margin-top: -64px;
+  /* pull under the sticky header: 64px row + 2px currant top rule */
+  margin-top: -66px;
   padding: calc(clamp(64px, 11vh, 128px) + 64px) 0 clamp(56px, 8vw, 96px);
   background: var(--accent);
   position: relative;

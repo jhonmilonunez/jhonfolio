@@ -1,6 +1,6 @@
 import styles from './ResumeCTA.module.css';
 
-const RESUME_PATH = '/resume/Nunez_JhonMilo_resume_June2026.pdf';
+const RESUME_PATH = '/resume/Nunez_JhonMilo_resume_August2026.pdf';
 
 function ResumeCTA() {
   return (

@@ -1,5 +1,14 @@
 import styles from './Work.module.css';
 
+const ssentifStack = [
+  'React Native',
+  'TypeScript',
+  'Node/Express',
+  'PostgreSQL',
+  'SQLite',
+  'Expo',
+];
+
 const menyouStack = [
   'Java 17',
   'Jersey (JAX-RS)',
@@ -26,12 +35,53 @@ function Work() {
             <div className={styles.previewLarge}>
               <div className={styles.previewTexture} aria-hidden="true" />
               <div className={styles.previewLabel}>
-                <span>menYOU — app preview</span>
+                <span>Ssentif — app preview</span>
               </div>
             </div>
             <div className={styles.featuredBody}>
               <span className={styles.tagFeatured}>Featured project</span>
-              <h3 className={styles.projectTitle}>menYOU</h3>
+              <h3 className={styles.projectTitle}>Ssentif</h3>
+              <div className={styles.tags}>
+                {ssentifStack.map((tech, index) => (
+                  <span
+                    key={tech}
+                    className={`${styles.tag} ${index % 2 === 0 ? styles.tagAccent : styles.tagAccent2}`}
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+              <p className={styles.desc}>
+                An offline-first iOS fitness and workout logger I designed and built solo. The data
+                layer runs through a driver-agnostic <code>DbClient</code> interface — on-device
+                SQLite in production, an in-memory adapter in tests — so an 89-test suite runs with no
+                simulator or device. A Node.js/Express + TypeScript sync API reconciles offline edits
+                against managed PostgreSQL with server-enforced, timestamp-based conflict resolution.
+                The UI is built with React Native Reanimated and Gesture Handler — swipe-to-complete,
+                haptic feedback, profiled at 60fps on-device during background sync — from a Figma
+                design system enforced by custom lint rules. Distributed via Expo Go, sync API on
+                Render.
+              </p>
+              <div className={styles.links}>
+                <a href="#" className={styles.link}>
+                  Code →
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article className={`${styles.card} ${styles.secondary}`} data-reveal="" data-delay="100">
+          <div className={styles.secondaryGrid}>
+            <div className={styles.previewSmall}>
+              <div className={styles.previewTexture} aria-hidden="true" />
+              <div className={styles.previewLabel}>
+                <span>menYOU — preview</span>
+              </div>
+            </div>
+            <div className={styles.secondaryBody}>
+              <h3 className={styles.projectTitleSm}>menYOU</h3>
+              <div className={styles.urlLine}>menyou.onrender.com</div>
               <div className={styles.tags}>
                 {menyouStack.map((tech, index) => (
                   <span
@@ -42,7 +92,7 @@ function Work() {
                   </span>
                 ))}
               </div>
-              <p className={styles.desc}>
+              <p className={styles.descSm}>
                 A full-stack, restaurant-first calorie-tracking web app I designed and built solo. A
                 Jersey (JAX-RS) REST API on embedded Tomcat with HikariCP pooling, packaged as an
                 executable fat JAR, backed by managed PostgreSQL with idempotent seeding across 1,401
@@ -67,7 +117,7 @@ function Work() {
           </div>
         </article>
 
-        <article className={`${styles.card} ${styles.secondary}`} data-reveal="" data-delay="120">
+        <article className={`${styles.card} ${styles.secondary}`} data-reveal="" data-delay="160">
           <div className={styles.secondaryGrid}>
             <div className={styles.previewSmall}>
               <div className={styles.previewTextureSage} aria-hidden="true" />

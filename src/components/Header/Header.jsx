@@ -1,4 +1,3 @@
-import { Fragment } from 'react';
 import styles from './Header.module.css';
 
 function Header({ nav, active }) {
@@ -10,21 +9,17 @@ function Header({ nav, active }) {
         </a>
         <nav className={styles.nav} aria-label="Primary">
           {nav.map((item, index) => (
-            <Fragment key={item.id}>
-              {index > 0 && (
-                <span className={styles.sep} aria-hidden="true">
-                  /
-                </span>
-              )}
-              <a
-                href={`#${item.id}`}
-                className={`${styles.link} ${active === item.id ? styles.active : ''}`}
-                aria-current={active === item.id ? 'true' : undefined}
-              >
-                <span className={styles.dot} aria-hidden="true" />
-                {item.label}
-              </a>
-            </Fragment>
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              className={`${styles.link} ${active === item.id ? styles.active : ''}`}
+              aria-current={active === item.id ? 'true' : undefined}
+            >
+              <span className={styles.num} aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              {item.label}
+            </a>
           ))}
         </nav>
       </div>
