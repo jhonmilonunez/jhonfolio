@@ -34,7 +34,7 @@
 
   /* --- Layout --- */
   --maxw: 1080px;
-  --pad: clamp(22px, 5vw, 44px);
+  --pad: 44px;
 
   /* --- Type --- */
   --font-display: 'Lora', Georgia, serif;

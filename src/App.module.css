@@ -3,15 +3,30 @@
   min-height: 100vh;
 }
 
+/* Fixed-width layout: proportions hold at any browser-zoom level (the page
+   scales as a whole and scrolls sideways rather than reflowing). overflow-x:
+   clip contains the carousel's side peeks without becoming a scroll container,
+   so the sticky header still works. */
 .layer {
   position: relative;
   z-index: 1;
+  min-width: calc(var(--maxw) + var(--pad) * 2);
+  overflow-x: clip;
+}
+
+/* Ambient blobs in their own viewport-clipped layer so the fixed-width content
+   can scroll horizontally without them adding page overflow. */
+.blobField {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: clip;
+  pointer-events: none;
 }
 
 .blob {
-  position: fixed;
+  position: absolute;
   border-radius: 50%;
-  z-index: 0;
   pointer-events: none;
 }
 

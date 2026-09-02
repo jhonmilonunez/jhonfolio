@@ -1,24 +1,155 @@
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import styles from './Work.module.css';
 
-const ssentifStack = [
-  'React Native',
-  'TypeScript',
-  'Node/Express',
-  'PostgreSQL',
-  'SQLite',
-  'Expo',
+const PROJECTS = [
+  {
+    title: 'Ssentif',
+    label: 'Ssentif — app preview',
+    url: null,
+    featured: true,
+    stack: ['React Native', 'TypeScript', 'Node/Express', 'PostgreSQL', 'SQLite', 'Expo'],
+    points: [
+      <>
+        Offline-first iOS workout logger. A driver-agnostic <code>DbClient</code> interface runs
+        against on-device SQLite in production and an in-memory adapter in tests, so an 89-test suite
+        needs no simulator or device.
+      </>,
+      'Node/Express + TypeScript sync API reconciles offline edits against managed PostgreSQL with server-enforced, timestamp-based conflict resolution.',
+      'Gesture-driven React Native UI — swipe-to-complete, haptics, profiled at 60fps — built from a lint-enforced Figma design system and shipped via Expo Go.',
+    ],
+  },
+  {
+    title: 'menYOU',
+    label: 'menYOU — preview',
+    url: 'menyou.onrender.com',
+    stack: ['Java 17', 'Jersey (JAX-RS)', 'PostgreSQL', 'React 18', 'Docker', 'Render'],
+    points: [
+      'Full-stack, restaurant-first calorie-tracking web app built solo: a Jersey (JAX-RS) REST API on embedded Tomcat with HikariCP pooling, packaged as an executable fat JAR.',
+      'Managed PostgreSQL with a portable JDBC schema executor and idempotent seeding across 1,401 menu items from 7 national chains.',
+      'Containerized with Docker and deployed to Render, serving a React 18 + Vite frontend — covered by a 55-test JUnit 5 suite.',
+    ],
+  },
+  {
+    title: 'This portfolio',
+    label: 'site preview',
+    url: 'jhonmilonunez.vercel.app',
+    sage: true,
+    stack: ['React', 'JavaScript', 'Riot Games API'],
+    points: [
+      'A calm, responsive one-page portfolio built in React.',
+      'Pulls my live Teamfight Tactics rank from the Riot Games API — a small demo of consuming a third-party REST API with dynamic rendering.',
+    ],
+  },
 ];
 
-const menyouStack = [
-  'Java 17',
-  'Jersey (JAX-RS)',
-  'PostgreSQL',
-  'React 18',
-  'Docker',
-  'Render',
-];
+const CYCLE_MS = 60000;
+const MAX_FRAME_MS = 250;
+
+// Position of slide `i` relative to the active index `ref`, on the 3-item ring: -1, 0, or 1.
+function relPos(i, ref) {
+  let d = i - ref;
+  if (d === 2) d = -1;
+  else if (d === -2) d = 1;
+  return d;
+}
 
 function Work() {
+  const [index, setIndex] = useState(0);
+  const [wrapId, setWrapId] = useState(null);
+
+  const prevIndexRef = useRef(0);
+  const elapsedRef = useRef(0);
+  const lastTsRef = useRef(0);
+  const rafRef = useRef(0);
+  const fillRef = useRef(null);
+  const touchXRef = useRef(null);
+
+  const resetTimer = useCallback(() => {
+    elapsedRef.current = 0;
+    if (fillRef.current) fillRef.current.style.width = '0%';
+  }, []);
+
+  const select = useCallback(
+    (updater) => {
+      const count = PROJECTS.length;
+      setIndex((prev) => {
+        const raw = typeof updater === 'function' ? updater(prev) : updater;
+        return ((raw % count) + count) % count;
+      });
+      resetTimer();
+    },
+    [resetTimer],
+  );
+
+  const next = useCallback(() => select((i) => i + 1), [select]);
+  const prev = useCallback(() => select((i) => i - 1), [select]);
+
+  // Auto-advance + gauge. Skipped under reduced motion (manual nav only).
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+
+    const tick = (ts) => {
+      if (lastTsRef.current === 0) lastTsRef.current = ts;
+      const dt = Math.min(ts - lastTsRef.current, MAX_FRAME_MS);
+      lastTsRef.current = ts;
+
+      elapsedRef.current += dt;
+      if (elapsedRef.current >= CYCLE_MS) {
+        elapsedRef.current = 0;
+        setIndex((i) => (i + 1) % PROJECTS.length);
+      }
+      if (fillRef.current) {
+        const pct = Math.min(100, (elapsedRef.current / CYCLE_MS) * 100);
+        fillRef.current.style.width = `${pct}%`;
+      }
+      rafRef.current = requestAnimationFrame(tick);
+    };
+
+    rafRef.current = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafRef.current);
+  }, []);
+
+  // On each change, exactly one card swaps sides (e.g. left -> right). Slide the
+  // other two; crossfade that one instead. Flag it before paint, clear next frame.
+  useLayoutEffect(() => {
+    const prevIndex = prevIndexRef.current;
+    prevIndexRef.current = index;
+    if (prevIndex === index) return undefined;
+
+    const jumped = PROJECTS.findIndex(
+      (_, i) => Math.abs(relPos(i, index) - relPos(i, prevIndex)) > 1,
+    );
+    if (jumped === -1) return undefined;
+
+    setWrapId(jumped);
+    const raf = requestAnimationFrame(() => setWrapId(null));
+    return () => cancelAnimationFrame(raf);
+  }, [index]);
+
+  const handleKeyDown = useCallback(
+    (event) => {
+      if (event.key === 'ArrowLeft') prev();
+      else if (event.key === 'ArrowRight') next();
+    },
+    [next, prev],
+  );
+
+  const handleTouchStart = useCallback((event) => {
+    touchXRef.current = event.touches[0].clientX;
+  }, []);
+
+  const handleTouchEnd = useCallback(
+    (event) => {
+      const start = touchXRef.current;
+      touchXRef.current = null;
+      if (start == null) return;
+      const delta = event.changedTouches[0].clientX - start;
+      if (delta > 40) prev();
+      else if (delta < -40) next();
+    },
+    [next, prev],
+  );
+
   return (
     <section id="work" className={styles.work}>
       <div className={styles.inner}>
@@ -30,130 +161,97 @@ function Work() {
           <h2 className={styles.heading}>A few things I&apos;ve built.</h2>
         </div>
 
-        <article className={`${styles.card} ${styles.featured}`} data-reveal="">
-          <div className={styles.featuredGrid}>
-            <div className={styles.previewLarge}>
-              <div className={styles.previewTexture} aria-hidden="true" />
-              <div className={styles.previewLabel}>
-                <span>Ssentif — app preview</span>
-              </div>
-            </div>
-            <div className={styles.featuredBody}>
-              <span className={styles.tagFeatured}>Featured project</span>
-              <h3 className={styles.projectTitle}>Ssentif</h3>
-              <div className={styles.tags}>
-                {ssentifStack.map((tech, index) => (
-                  <span
-                    key={tech}
-                    className={`${styles.tag} ${index % 2 === 0 ? styles.tagAccent : styles.tagAccent2}`}
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-              <p className={styles.desc}>
-                An offline-first iOS fitness and workout logger I designed and built solo. The data
-                layer runs through a driver-agnostic <code>DbClient</code> interface — on-device
-                SQLite in production, an in-memory adapter in tests — so an 89-test suite runs with no
-                simulator or device. A Node.js/Express + TypeScript sync API reconciles offline edits
-                against managed PostgreSQL with server-enforced, timestamp-based conflict resolution.
-                The UI is built with React Native Reanimated and Gesture Handler — swipe-to-complete,
-                haptic feedback, profiled at 60fps on-device during background sync — from a Figma
-                design system enforced by custom lint rules. Distributed via Expo Go, sync API on
-                Render.
-              </p>
-              <div className={styles.links}>
-                <a href="#" className={styles.link}>
-                  Code →
-                </a>
-              </div>
-            </div>
-          </div>
-        </article>
+        <div
+          className={styles.carousel}
+          data-reveal=""
+          role="group"
+          aria-roledescription="carousel"
+          aria-label="Projects"
+          onKeyDown={handleKeyDown}
+        >
+          <div
+            className={styles.viewport}
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+          >
+            {PROJECTS.map((project, i) => {
+              const rel = relPos(i, index);
+              const isCenter = rel === 0;
+              const posClass =
+                rel === 0
+                  ? styles.slideCenter
+                  : rel < 0
+                    ? styles.slideLeft
+                    : styles.slideRight;
 
-        <article className={`${styles.card} ${styles.secondary}`} data-reveal="" data-delay="100">
-          <div className={styles.secondaryGrid}>
-            <div className={styles.previewSmall}>
-              <div className={styles.previewTexture} aria-hidden="true" />
-              <div className={styles.previewLabel}>
-                <span>menYOU — preview</span>
-              </div>
-            </div>
-            <div className={styles.secondaryBody}>
-              <h3 className={styles.projectTitleSm}>menYOU</h3>
-              <div className={styles.urlLine}>menyou.onrender.com</div>
-              <div className={styles.tags}>
-                {menyouStack.map((tech, index) => (
-                  <span
-                    key={tech}
-                    className={`${styles.tag} ${index % 2 === 0 ? styles.tagAccent : styles.tagAccent2}`}
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-              <p className={styles.descSm}>
-                A full-stack, restaurant-first calorie-tracking web app I designed and built solo. A
-                Jersey (JAX-RS) REST API on embedded Tomcat with HikariCP pooling, packaged as an
-                executable fat JAR, backed by managed PostgreSQL with idempotent seeding across 1,401
-                menu items from 7 national chains. Containerized with Docker and deployed to Render,
-                serving a React 18 + Vite frontend with collapsible categories and multi-criteria
-                filtering — covered by a 55-test JUnit 5 suite.
-              </p>
-              <div className={styles.links}>
-                <a href="#" className={styles.link}>
-                  Code →
-                </a>
-                <a
-                  href="https://menyou.onrender.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.link}
+              return (
+                <article
+                  key={project.title}
+                  className={`${styles.slide} ${posClass} ${wrapId === i ? styles.slideWrap : ''}`}
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-label={`${i + 1} of ${PROJECTS.length}: ${project.title}`}
+                  aria-hidden={isCenter ? undefined : 'true'}
+                  onClick={isCenter ? undefined : rel < 0 ? prev : next}
                 >
-                  Live →
-                </a>
-              </div>
-            </div>
-          </div>
-        </article>
+                  <div className={`${styles.preview} ${project.sage ? styles.previewSage : ''}`}>
+                    <div className={styles.previewTex} aria-hidden="true" />
+                    <div className={styles.previewLabel}>
+                      <span>{project.label}</span>
+                    </div>
+                  </div>
 
-        <article className={`${styles.card} ${styles.secondary}`} data-reveal="" data-delay="160">
-          <div className={styles.secondaryGrid}>
-            <div className={styles.previewSmall}>
-              <div className={styles.previewTextureSage} aria-hidden="true" />
-              <div className={styles.previewLabel}>
-                <span>site preview</span>
-              </div>
-            </div>
-            <div className={styles.secondaryBody}>
-              <h3 className={styles.projectTitleSm}>This portfolio</h3>
-              <div className={styles.urlLine}>jhonmilonunez.vercel.app</div>
-              <div className={styles.tags}>
-                <span className={`${styles.tag} ${styles.tagAccent2}`}>React</span>
-                <span className={`${styles.tag} ${styles.tagAccent}`}>JavaScript</span>
-                <span className={`${styles.tag} ${styles.tagAccent2}`}>Riot Games API</span>
-              </div>
-              <p className={styles.descSm}>
-                A calm, responsive one-page portfolio that also pulls my live Teamfight Tactics rank
-                from the Riot Games API — a small demo of consuming a third-party REST API with
-                dynamic React rendering.
-              </p>
-              <div className={styles.links}>
-                <a href="#" className={styles.link}>
-                  Code →
-                </a>
-                <a
-                  href="https://jhonmilonunez.vercel.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.link}
-                >
-                  Live →
-                </a>
-              </div>
-            </div>
+                  <div className={styles.body}>
+                    {project.featured && <span className={styles.featPill}>Featured project</span>}
+                    <h3
+                      className={`${styles.slideTitle} ${project.url ? '' : styles.slideTitleGap}`}
+                    >
+                      {project.title}
+                    </h3>
+                    {project.url && <div className={styles.urlLine}>{project.url}</div>}
+                    <div className={styles.tags}>
+                      {project.stack.map((tech, t) => (
+                        <span
+                          key={tech}
+                          className={`${styles.tag} ${t % 2 === 0 ? styles.tagAccent : styles.tagAccent2}`}
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                    <ul className={styles.points}>
+                      {project.points.map((point, p) => (
+                        <li key={p}>{point}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              );
+            })}
           </div>
-        </article>
+        </div>
+
+        <div className={styles.controls}>
+          <div className={styles.dots}>
+            {PROJECTS.map((project, i) => (
+              <button
+                key={project.title}
+                type="button"
+                className={`${styles.dot} ${i === index ? styles.dotActive : ''}`}
+                onClick={() => select(i)}
+                aria-label={`Go to ${project.title}`}
+                aria-current={i === index ? 'true' : undefined}
+              >
+                {i === index && (
+                  <span className={styles.dotFill} ref={fillRef} aria-hidden="true" />
+                )}
+              </button>
+            ))}
+            <span className={styles.count}>
+              {index + 1} / {PROJECTS.length}
+            </span>
+          </div>
+        </div>
       </div>
     </section>
   );

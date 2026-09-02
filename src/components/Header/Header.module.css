@@ -28,7 +28,7 @@
 .nav {
   display: flex;
   align-items: baseline;
-  gap: clamp(16px, 3vw, 32px);
+  gap: 32px;
   flex-wrap: wrap;
   justify-content: flex-end;
 }

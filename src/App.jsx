@@ -81,9 +81,11 @@ function App() {
 
   return (
     <div ref={rootRef} className={styles.root}>
-      <div className={`${styles.blob} ${styles.blob1}`} aria-hidden="true" />
-      <div className={`${styles.blob} ${styles.blob2}`} aria-hidden="true" />
-      <div className={`${styles.blob} ${styles.blob3}`} aria-hidden="true" />
+      <div className={styles.blobField} aria-hidden="true">
+        <div className={`${styles.blob} ${styles.blob1}`} />
+        <div className={`${styles.blob} ${styles.blob2}`} />
+        <div className={`${styles.blob} ${styles.blob3}`} />
+      </div>
 
       <div className={styles.layer}>
         <Header nav={NAV} active={active} />

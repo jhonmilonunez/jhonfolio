@@ -10,10 +10,10 @@ function Hero() {
             <span>based in nyc</span>
           </div>
           <h1 className={styles.title}>hey, i&apos;m jhon</h1>
-          <p className={styles.lead}>java &amp; full-stack dev</p>
+          <p className={styles.lead}>full-stack dev — web &amp; mobile</p>
           <p className={styles.body}>
-            cs graduate from binghamton university (cybersecurity track). i&apos;ve built web
-            applications end to end, from REST APIs and PostgreSQL to their React frontends, all
+            cs graduate from binghamton university (cybersecurity track). i&apos;ve built apps end to
+            end, from java and node REST APIs and postgres to react and react native frontends, all
             while making sure that standards of quality are met.
           </p>
           <div className={styles.actions}>

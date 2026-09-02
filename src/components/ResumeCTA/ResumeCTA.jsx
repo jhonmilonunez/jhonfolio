@@ -1,6 +1,7 @@
 import styles from './ResumeCTA.module.css';
 
 const RESUME_PATH = '/resume/Nunez_JhonMilo_resume_August2026.pdf';
+const PREVIEW_SRC = '/resume/resume-preview-Aug2026.jpg';
 
 function ResumeCTA() {
   return (
@@ -18,13 +19,20 @@ function ResumeCTA() {
             </a>
           </div>
 
-          <div className={styles.preview}>
-            <iframe
+          <a
+            href={RESUME_PATH}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.preview}
+            aria-label="Open the full resume PDF in a new tab"
+          >
+            <img
               className={styles.frame}
-              src={`${RESUME_PATH}#view=FitH&toolbar=0`}
-              title="Jhon Milo Nunez resume preview"
+              src={PREVIEW_SRC}
+              alt="Preview of Jhon Milo Nunez's one-page resume"
+              loading="lazy"
             />
-          </div>
+          </a>
         </div>
       </div>
     </section>

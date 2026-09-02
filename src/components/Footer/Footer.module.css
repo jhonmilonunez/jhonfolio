@@ -1,6 +1,6 @@
 .footer {
   scroll-margin-top: 72px;
-  padding: clamp(72px, 9vw, 112px) 0 56px;
+  padding: 112px 0 56px;
   background: var(--accent);
   position: relative;
   overflow: hidden;
@@ -28,7 +28,7 @@
 }
 
 .heading {
-  font: 500 clamp(2rem, 4vw, 2.9rem)/1.12 var(--font-display);
+  font: 500 2.9rem/1.12 var(--font-display);
   letter-spacing: -0.015em;
   color: #fbf2e2;
   margin: 0 0 16px;

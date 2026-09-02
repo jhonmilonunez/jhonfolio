@@ -21,18 +21,6 @@ const details = [
     ),
   },
   {
-    title: 'Leadership',
-    body: 'President ’25-26, Philippine-American League — led a 36-person board for a 300+ member org.',
-    tone: 'accent',
-    icon: (
-      <span className={styles.iconDots}>
-        <span />
-        <span />
-        <span />
-      </span>
-    ),
-  },
-  {
     title: 'When I’m not coding',
     body: 'Going to the gym, trying new recipes, climbing in TFT',
     tone: 'accent2',
@@ -61,9 +49,9 @@ function About() {
               <span className={styles.eyebrowDot} aria-hidden="true" />
               <span>a bit about me</span>
             </div>
-            <h2 className={styles.heading}>building web apps with real use</h2>
+            <h2 className={styles.heading}>building apps with real use</h2>
             <p className={styles.lead}>
-              as a cs grad with a passion for full-stack web dev, i&apos;ve focused my time on
+              as a cs grad with a passion for full-stack dev, i&apos;ve focused my time on
               projects that people are able to use on a day to day basis. the most valuable aspect of
               my work is that it not only provides practicality, but also remains accessible to all.
             </p>
