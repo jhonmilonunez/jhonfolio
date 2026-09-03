@@ -211,16 +211,21 @@
   margin-bottom: 14px;
 }
 
+/* emblem-left: shrink the rank row and drop the gradient box, keep the emblem */
 .compact .mainRow {
-  display: block;
   padding: 0;
   background: none;
   border: 0;
-  margin-bottom: 4px;
+  gap: 16px;
 }
 
 .compact .emblem {
-  display: none;
+  width: 72px;
+  height: 72px;
+}
+
+.compact .emblemImg {
+  transform: scale(6.6);
 }
 
 .compact .rankLabel {
@@ -235,9 +240,13 @@
   font-size: 0.95rem;
 }
 
+.compact .lpVal {
+  font-size: 1rem;
+}
+
 .compact .stats {
   gap: 8px;
-  margin-top: 12px;
+  margin-top: 14px;
 }
 
 .compact .stat {
