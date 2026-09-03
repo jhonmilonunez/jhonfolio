@@ -44,7 +44,7 @@ function titleCase(value) {
   return value.charAt(0).toUpperCase() + value.slice(1).toLowerCase();
 }
 
-function TFTStatusCard() {
+function TFTStatusCard({ compact = false }) {
   const [status, setStatus] = useState('loading');
   const [rankData, setRankData] = useState(fallbackRank);
   const profile = getTftProfile();
@@ -94,7 +94,7 @@ function TFTStatusCard() {
         : 'live API soon';
 
   return (
-    <article className={styles.card}>
+    <article className={`${styles.card} ${compact ? styles.compact : ''}`}>
       <div className={styles.head}>
         <div className={styles.titleWrap}>
           <span className={styles.title}>Ranked TFT</span>

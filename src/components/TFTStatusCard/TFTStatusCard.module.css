@@ -200,3 +200,54 @@
   color: var(--muted-warm);
   letter-spacing: 0.06em;
 }
+
+/* --- Compact variant (used in the About bento tile) --- */
+.compact {
+  padding: 18px;
+  border-radius: 20px;
+}
+
+.compact .head {
+  margin-bottom: 14px;
+}
+
+.compact .mainRow {
+  display: block;
+  padding: 0;
+  background: none;
+  border: 0;
+  margin-bottom: 4px;
+}
+
+.compact .emblem {
+  display: none;
+}
+
+.compact .rankLabel {
+  margin-bottom: 4px;
+}
+
+.compact .tier {
+  font-size: 1.15rem;
+}
+
+.compact .division {
+  font-size: 0.95rem;
+}
+
+.compact .stats {
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.compact .stat {
+  padding: 10px 12px;
+}
+
+.compact .statVal {
+  font-size: 1.15rem;
+}
+
+.compact .barWrap {
+  margin-top: 12px;
+}

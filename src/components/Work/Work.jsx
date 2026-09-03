@@ -43,7 +43,7 @@ const PROJECTS = [
 ];
 
 const CYCLE_MS = 60000;
-const MAX_FRAME_MS = 250;
+const SWIPE_PX = 40;
 
 // Position of slide `i` relative to the active index `ref`, on the 3-item ring: -1, 0, or 1.
 function relPos(i, ref) {
@@ -56,58 +56,30 @@ function relPos(i, ref) {
 function Work() {
   const [index, setIndex] = useState(0);
   const [wrapId, setWrapId] = useState(null);
+  const [dragPx, setDragPx] = useState(0);
+  const [dragging, setDragging] = useState(false);
 
   const prevIndexRef = useRef(0);
-  const elapsedRef = useRef(0);
-  const lastTsRef = useRef(0);
-  const rafRef = useRef(0);
-  const fillRef = useRef(null);
   const touchXRef = useRef(null);
 
-  const resetTimer = useCallback(() => {
-    elapsedRef.current = 0;
-    if (fillRef.current) fillRef.current.style.width = '0%';
+  const select = useCallback((updater) => {
+    const count = PROJECTS.length;
+    setIndex((prev) => {
+      const raw = typeof updater === 'function' ? updater(prev) : updater;
+      return ((raw % count) + count) % count;
+    });
   }, []);
-
-  const select = useCallback(
-    (updater) => {
-      const count = PROJECTS.length;
-      setIndex((prev) => {
-        const raw = typeof updater === 'function' ? updater(prev) : updater;
-        return ((raw % count) + count) % count;
-      });
-      resetTimer();
-    },
-    [resetTimer],
-  );
 
   const next = useCallback(() => select((i) => i + 1), [select]);
   const prev = useCallback(() => select((i) => i - 1), [select]);
 
-  // Auto-advance + gauge. Skipped under reduced motion (manual nav only).
+  // Auto-advance: one timeout per slide, reset whenever the slide changes (so
+  // manual nav also restarts the 60s). The gauge is a pure CSS animation.
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-
-    const tick = (ts) => {
-      if (lastTsRef.current === 0) lastTsRef.current = ts;
-      const dt = Math.min(ts - lastTsRef.current, MAX_FRAME_MS);
-      lastTsRef.current = ts;
-
-      elapsedRef.current += dt;
-      if (elapsedRef.current >= CYCLE_MS) {
-        elapsedRef.current = 0;
-        setIndex((i) => (i + 1) % PROJECTS.length);
-      }
-      if (fillRef.current) {
-        const pct = Math.min(100, (elapsedRef.current / CYCLE_MS) * 100);
-        fillRef.current.style.width = `${pct}%`;
-      }
-      rafRef.current = requestAnimationFrame(tick);
-    };
-
-    rafRef.current = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafRef.current);
-  }, []);
+    const t = setTimeout(() => setIndex((i) => (i + 1) % PROJECTS.length), CYCLE_MS);
+    return () => clearTimeout(t);
+  }, [index]);
 
   // On each change, exactly one card swaps sides (e.g. left -> right). Slide the
   // other two; crossfade that one instead. Flag it before paint, clear next frame.
@@ -136,16 +108,24 @@ function Work() {
 
   const handleTouchStart = useCallback((event) => {
     touchXRef.current = event.touches[0].clientX;
+    setDragging(true);
+  }, []);
+
+  const handleTouchMove = useCallback((event) => {
+    if (touchXRef.current == null) return;
+    setDragPx(event.touches[0].clientX - touchXRef.current);
   }, []);
 
   const handleTouchEnd = useCallback(
     (event) => {
       const start = touchXRef.current;
       touchXRef.current = null;
+      setDragging(false);
+      setDragPx(0);
       if (start == null) return;
       const delta = event.changedTouches[0].clientX - start;
-      if (delta > 40) prev();
-      else if (delta < -40) next();
+      if (delta > SWIPE_PX) prev();
+      else if (delta < -SWIPE_PX) next();
     },
     [next, prev],
   );
@@ -170,8 +150,10 @@ function Work() {
           onKeyDown={handleKeyDown}
         >
           <div
-            className={styles.viewport}
+            className={`${styles.viewport} ${dragging ? styles.dragging : ''}`}
+            style={{ '--drag': `${dragPx}px` }}
             onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
             onTouchEnd={handleTouchEnd}
           >
             {PROJECTS.map((project, i) => {
@@ -243,13 +225,10 @@ function Work() {
                 aria-current={i === index ? 'true' : undefined}
               >
                 {i === index && (
-                  <span className={styles.dotFill} ref={fillRef} aria-hidden="true" />
+                  <span key={index} className={styles.dotFill} aria-hidden="true" />
                 )}
               </button>
             ))}
-            <span className={styles.count}>
-              {index + 1} / {PROJECTS.length}
-            </span>
           </div>
         </div>
       </div>
