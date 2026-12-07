@@ -8,8 +8,8 @@ import ResumeCTA from './components/ResumeCTA/ResumeCTA';
 import Footer from './components/Footer/Footer';
 
 const NAV = [
-  { id: 'about', label: 'About' },
   { id: 'work', label: 'Work' },
+  { id: 'about', label: 'About' },
   { id: 'resume', label: 'Resume' },
   { id: 'contact', label: 'Contact' },
 ];
@@ -91,8 +91,8 @@ function App() {
         <Header nav={NAV} active={active} />
         <main>
           <Hero />
-          <About />
           <Work />
+          <About />
           <ResumeCTA />
         </main>
         <Footer />

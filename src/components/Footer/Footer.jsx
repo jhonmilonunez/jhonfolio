@@ -14,8 +14,8 @@ function Footer() {
         <div data-reveal="">
           <h2 className={styles.heading}>nice to meet you</h2>
           <p className={styles.body}>
-            i&apos;m currently looking for full-stack and new grad software roles. my dms and inbox
-            are always open to talking about full-stack dev, tft, the gym, or anything at all.
+            my dms and inbox are always open to talking about full-stack dev, new opportunities, tft,
+            the gym, or anything at all.
           </p>
           <div className={styles.socials}>
             {socials.map((item) => (

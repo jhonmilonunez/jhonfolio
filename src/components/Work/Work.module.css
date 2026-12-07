@@ -35,24 +35,16 @@
   letter-spacing: -0.015em;
   color: var(--ink);
   margin: 0;
-  max-width: 20ch;
 }
 
-/* --- Carousel --- */
-.carousel {
-  position: relative;
+/* --- Project cards --- */
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
 }
 
-.viewport {
-  display: grid;
-}
-
-/* Slides share one grid cell: the focused card sits on top, the other two peek
-   out behind it (dimmed + scrimmed) and animate between the three positions.
-   Only transform + opacity animate, so the transition stays compositor-only. */
-.slide {
-  grid-area: 1 / 1;
-  position: relative;
+.card {
   display: flex;
   flex-wrap: wrap;
   gap: 32px;
@@ -64,58 +56,6 @@
   box-shadow:
     0 1px 2px rgba(61, 54, 42, 0.05),
     0 24px 52px -34px rgba(122, 29, 23, 0.38);
-  transform: translateX(calc(var(--pos, 0%) + var(--drag, 0px))) scale(var(--scale, 1));
-  opacity: var(--op, 1);
-  z-index: var(--z, 1);
-  transition:
-    transform 0.34s cubic-bezier(0.4, 0, 0.2, 1),
-    opacity 0.34s ease;
-}
-
-.slideCenter {
-  --pos: 0%;
-  --scale: 1;
-  --op: 1;
-  --z: 3;
-}
-
-.slideLeft {
-  --pos: -24%;
-  --scale: 0.85;
-  --op: 0.5;
-  --z: 1;
-  cursor: pointer;
-}
-
-.slideRight {
-  --pos: 24%;
-  --scale: 0.85;
-  --op: 0.5;
-  --z: 1;
-  cursor: pointer;
-}
-
-/* Scrim in place of a blur — cheap depth cue for the cards behind. */
-.slideLeft::after,
-.slideRight::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: rgba(245, 234, 215, 0.4);
-  pointer-events: none;
-}
-
-/* The card swapping sides: snap it across (hidden behind the focused card
-   mid-swap) then fade it back in when the rAF clears this class next frame. */
-.slideWrap {
-  transition: none !important;
-  opacity: 0;
-}
-
-/* While a finger is down, cards track the drag 1:1 with no easing. */
-.dragging .slide {
-  transition: none !important;
 }
 
 .preview {
@@ -132,6 +72,45 @@
 
 .previewSage {
   background: linear-gradient(140deg, #dde5d2, #fbe3dd);
+}
+
+.previewImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.previewLink {
+  display: block;
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.previewLink:hover,
+.previewLink:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -18px rgba(122, 29, 23, 0.45);
+}
+
+.urlLink {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(122, 29, 23, 0.35);
+  text-underline-offset: 3px;
+}
+
+.urlLink:hover {
+  text-decoration-color: currentColor;
+}
+
+.role {
+  opacity: 0.8;
 }
 
 .previewTex {
@@ -165,27 +144,10 @@
   min-width: 260px;
 }
 
-.featPill {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: var(--accent-wash);
-  color: var(--accent-deep);
-  font: 700 0.7rem/1 var(--font-body);
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  margin-bottom: 12px;
-}
-
-.slideTitle {
+.cardTitle {
   font: 600 1.6rem/1.15 var(--font-display);
   color: var(--ink);
   margin: 0 0 4px;
-}
-
-.slideTitleGap {
-  margin-bottom: 12px;
 }
 
 .urlLine {
@@ -255,94 +217,8 @@
   border-radius: 5px;
 }
 
-/* --- Controls: dots + time-remaining gauge --- */
-.controls {
-  margin-top: 22px;
-  display: flex;
-  justify-content: center;
-}
-
-.dots {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-
-.dot {
-  width: 8px;
-  height: 8px;
-  padding: 0;
-  border: none;
-  border-radius: 999px;
-  background: rgba(140, 132, 115, 0.45);
-  cursor: pointer;
-  transition:
-    width 0.3s ease,
-    background 0.3s ease;
-}
-
-/* Active dot stretches into a pill whose fill is the time-remaining gauge. */
-.dotActive {
-  position: relative;
-  width: 28px;
-  overflow: hidden;
-  background: rgba(168, 40, 31, 0.22);
-}
-
-/* Time-remaining gauge: a compositor-only scaleX animation, restarted by
-   remounting this span (key={index}) on every slide change. No per-frame JS. */
-.dotFill {
-  position: absolute;
-  left: 0;
-  top: 0;
-  height: 100%;
-  width: 100%;
-  background: var(--accent);
-  border-radius: 999px;
-  transform-origin: left;
-  transform: scaleX(0);
-  animation: gaugeFill 60000ms linear forwards;
-}
-
-@keyframes gaugeFill {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-/* Narrow screens: no room for the side peeks — show only the focused card. */
 @media (max-width: 720px) {
-  .slideLeft,
-  .slideRight {
-    transform: none;
-    opacity: 0;
-    filter: none;
-    pointer-events: none;
-    cursor: default;
-  }
-
-  .slide {
+  .card {
     padding: 18px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .slide {
-    transition: none;
-  }
-
-  .dot {
-    transition: none;
-  }
-
-  .dotActive {
-    background: var(--accent);
-  }
-
-  .dotFill {
-    display: none;
   }
 }

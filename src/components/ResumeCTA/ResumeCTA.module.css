@@ -1,6 +1,6 @@
 .resume {
   scroll-margin-top: 72px;
-  padding: 104px 0;
+  padding: 64px 0;
   background: var(--accent);
   position: relative;
   overflow: hidden;
@@ -48,7 +48,7 @@
 .body {
   font: 400 1.02rem/1.65 var(--font-body);
   color: var(--on-dark-soft);
-  margin: 0 0 24px;
+  margin: 0;
   max-width: 42ch;
 }
 
@@ -74,32 +74,28 @@
   background: #fbf2e2;
 }
 
-.preview {
-  display: block;
-  flex: 1 1 540px;
-  min-width: 280px;
-  border-radius: 18px;
-  overflow: hidden;
-  background: #fff;
-  border: 1px solid rgba(245, 234, 215, 0.5);
-  box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.18),
-    0 30px 60px -28px rgba(0, 0, 0, 0.55);
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 234, 215, 0.55);
+  color: #fbf2e2;
+  font: 600 1rem/1 var(--font-body);
   transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+    background 0.25s ease,
+    border-color 0.25s ease;
 }
 
-.preview:hover {
-  transform: translateY(-4px);
-  box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.18),
-    0 38px 72px -28px rgba(0, 0, 0, 0.6);
-}
-
-/* Static first-page image — fills the frame and scales cleanly at any zoom. */
-.frame {
-  display: block;
-  width: 100%;
-  height: auto;
+.secondary:hover {
+  background: rgba(245, 234, 215, 0.12);
+  border-color: rgba(245, 234, 215, 0.85);
 }
