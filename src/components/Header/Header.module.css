@@ -71,20 +71,50 @@
   background: var(--color-accent-hover);
 }
 
-@media (max-width: 560px) {
+/* Phones: name + Resume on the first row, section links on a second row.
+   The nav's children join the header's flex row (display: contents), and a
+   zero-height full-width item forces the line break before the links. */
+@media (max-width: 720px) {
   .inner {
     height: auto;
-    padding-top: 12px;
-    padding-bottom: 12px;
-    gap: 12px 18px;
     flex-wrap: wrap;
+    padding-top: 12px;
+    padding-bottom: 10px;
+    gap: 10px 0;
+  }
+
+  .inner::after {
+    content: '';
+    order: 1;
+    flex-basis: 100%;
+    height: 0;
+  }
+
+  .nav {
+    display: contents;
   }
 
   .wordmark {
-    font-size: 1.25rem;
+    order: 0;
+    font-size: 1.3rem;
+  }
+
+  .resume {
+    order: 0;
+    margin-left: auto;
   }
 
   .link {
-    font-size: 0.95rem;
+    order: 2;
+    font-size: 0.98rem;
+    margin-right: 22px;
+  }
+}
+
+/* Small phones (~360px): keep all four section links on one row. */
+@media (max-width: 380px) {
+  .link {
+    font-size: 0.92rem;
+    margin-right: 14px;
   }
 }

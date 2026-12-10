@@ -1,6 +1,6 @@
 /* Contact: same paper as the page, separated by a light rule. */
 .footer {
-  scroll-margin-top: 72px;
+  scroll-margin-top: var(--anchor-offset);
   padding: 104px 0 56px;
   margin-top: 24px;
   background: var(--color-bg);
@@ -107,4 +107,32 @@
   margin: 64px 0 0;
   font: 400 0.82rem/1 var(--font-body);
   color: var(--color-text-muted);
+}
+
+/* Phones: full-width contact buttons, wrapped resume links. */
+@media (max-width: 720px) {
+  .footer {
+    padding: 72px 0 40px;
+  }
+
+  .heading {
+    font-size: 2.2rem;
+  }
+
+  .body {
+    font-size: 1rem;
+  }
+
+  .socials {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .resumeRow {
+    flex-wrap: wrap;
+  }
+
+  .fine {
+    margin-top: 48px;
+  }
 }

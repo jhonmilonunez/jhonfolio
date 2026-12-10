@@ -264,3 +264,10 @@
 .compact .barWrap {
   margin-top: 12px;
 }
+
+/* Narrow cards: tighter stat tiles so three still fit side by side. */
+@media (max-width: 720px) {
+  .compact .stat {
+    padding: 9px 10px;
+  }
+}

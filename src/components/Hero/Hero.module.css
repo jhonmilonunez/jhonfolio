@@ -22,6 +22,19 @@
   min-width: 300px;
 }
 
+/* Badge row; on phones it also holds the round headshot. */
+.introRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+/* Hidden on desktop, where the large portrait is visible. */
+.avatar {
+  display: none;
+}
+
 .badge {
   display: inline-flex;
   align-items: center;
@@ -30,7 +43,6 @@
   border-radius: 999px;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  margin-bottom: 26px;
   font: 600 0.85rem/1 var(--font-body);
   color: var(--color-secondary);
 }
@@ -156,16 +168,26 @@
 /* --- Proof strip under the pitch --- */
 .proof {
   flex: 1 1 100%;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
   margin: 8px 0 0;
   border-top: 1px solid var(--color-border);
   padding-top: 28px;
+}
+
+.proofTrack {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 32px;
+  margin: 0;
 }
 
 .proofItem {
   margin: 0;
+}
+
+/* Copies used only by the phone loop, and the phone-only dots. */
+.proofClone,
+.proofDots {
+  display: none;
 }
 
 .proofValue {
@@ -178,4 +200,102 @@
   margin: 0;
   font: 400 0.92rem/1.5 var(--font-body);
   color: var(--color-text-muted);
+}
+
+/* Phones: one column (copy, then portrait, then the summary rows). */
+@media (max-width: 720px) {
+  .hero {
+    padding: 140px 0 48px;
+  }
+
+  .inner {
+    gap: 36px;
+  }
+
+  .copy {
+    min-width: 0;
+  }
+
+  .title {
+    font-size: 2.55rem;
+  }
+
+  .body {
+    font-size: 1rem;
+  }
+
+  /* The large portrait gives way to the round headshot above the headline. */
+  .portraitWrap {
+    display: none;
+  }
+
+  .avatar {
+    display: block;
+    flex: 0 0 auto;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: 2px solid var(--color-border);
+    background-color: var(--color-surface);
+    background-repeat: no-repeat;
+    /* Head centered in the circle, with some room around it. */
+    background-size: 360%;
+    background-position: 51.8% 38.2%;
+  }
+
+  .introRow {
+    margin-bottom: 22px;
+  }
+
+  .proof {
+    padding-top: 24px;
+    overflow: hidden;
+  }
+
+  /* Native horizontal scroller: swipe either way, snaps one item at a time. */
+  .proofTrack {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .proofTrack::-webkit-scrollbar {
+    display: none;
+  }
+
+  .proofItem {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+  }
+
+  .proofClone {
+    display: block;
+  }
+
+  .proofDots {
+    display: flex;
+    gap: 6px;
+    margin-top: 16px;
+  }
+
+  .dot,
+  .dotOn {
+    width: 6px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--color-control-border);
+    transition: width 0.3s ease, background-color 0.3s ease;
+  }
+
+  .dotOn {
+    width: 18px;
+    background: var(--color-text);
+  }
+
+  .proofValue {
+    font-size: 1.45rem;
+  }
 }

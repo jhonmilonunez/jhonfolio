@@ -66,6 +66,8 @@
   /* --- Layout --- */
   --maxw: 1080px;
   --pad: 44px;
+  /* Where anchored sections stop, clear of the sticky header. */
+  --anchor-offset: 72px;
 
   /* --- Type --- */
   --font-display: 'Lora', Georgia, serif;
@@ -76,4 +78,13 @@
   color: var(--color-text);
   background-color: var(--color-bg);
   line-height: 1.6;
+}
+
+/* Phones: tighter page padding, and a deeper anchor offset for the
+   two-row header. */
+@media (max-width: 720px) {
+  :root {
+    --pad: 20px;
+    --anchor-offset: 112px;
+  }
 }

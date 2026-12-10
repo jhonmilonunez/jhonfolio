@@ -3,13 +3,11 @@
   min-height: 100vh;
 }
 
-/* Fixed-width layout: proportions hold at any browser-zoom level (the page
-   scales as a whole and scrolls sideways rather than reflowing). overflow-x:
-   clip contains the carousel's side peeks without becoming a scroll container,
-   so the sticky header still works. */
+/* Responsive layout: sections reflow to one column on phones (see each
+   component's max-width: 720px rules). overflow-x: clip stops stray overflow
+   without becoming a scroll container, so the sticky header still works. */
 .layer {
   position: relative;
   z-index: 1;
-  min-width: calc(var(--maxw) + var(--pad) * 2);
   overflow-x: clip;
 }
