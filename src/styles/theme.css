@@ -1,14 +1,16 @@
 /*
  * Kiln: a single dark color system.
  * These semantic tokens are the only raw color values on the site; components
- * reference them by role. Orange marks the strongest action in each group,
- * lavender is reserved for a role label and a notable metric.
+ * reference them by role. Crimson is two-toned: deep crimson fills the
+ * strongest action in each group (matching the favicon), light crimson marks
+ * underlined links and outlines. Lavender is reserved for a role label and a
+ * notable metric.
  *
  * WCAG contrast (normal text, AA 4.5:1):
  *   text / bg 16.91, text / surface 14.66, text / hero 12.73
  *   text-muted / bg 10.24, / surface 8.88, / hero 7.71
- *   accent / bg 8.77, / surface 7.60, / hero 6.60
- *   on-accent / accent 8.77, on-accent / accent-hover 10.53
+ *   on-accent / accent 6.80, on-accent / accent-hover 5.49
+ *   link / bg 8.40, / surface 7.29, / hero 6.32
  *   secondary / surface 7.36, / hero 6.39
  *   control-border (non-text, 3:1) / bg 6.20, / surface 5.38, / hero 4.67
  */
@@ -28,10 +30,15 @@
   --color-text: #F3F5F7;
   --color-text-muted: #B8C2CD;
 
-  /* --- Action (orange) --- */
-  --color-accent: #FF995C;
-  --color-accent-hover: #FFB286;
-  --color-on-accent: #101419;
+  /* --- Action (two-tone crimson) --- */
+  /* Filled buttons: deep crimson with near-white labels, richer on hover. */
+  --color-accent: #A6193C;
+  --color-accent-hover: #BD2349;
+  --color-on-accent: #F3F5F7;
+  /* Links and outline buttons: light crimson; hover blends toward the text
+     color, which only raises contrast. */
+  --color-link: #FF8CA5;
+  --color-link-hover: color-mix(in srgb, var(--color-link) 65%, var(--color-text));
 
   /* --- Secondary (lavender): role label, notable metric, focus --- */
   --color-secondary: #AFA5FF;

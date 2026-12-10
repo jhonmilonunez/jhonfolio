@@ -114,13 +114,13 @@
 }
 
 .urlLink {
-  color: var(--color-accent);
+  color: var(--color-link);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .urlLink:hover {
-  color: var(--color-accent-hover);
+  color: var(--color-link-hover);
 }
 
 /* --- Technology labels: neutral --- */
@@ -260,14 +260,14 @@
 
 .linkSecondary {
   padding: 9.5px 18.5px;
-  border: 1.5px solid var(--color-accent);
-  color: var(--color-accent);
+  border: 1.5px solid var(--color-link);
+  color: var(--color-link);
 }
 
 .linkSecondary:hover {
   transform: translateY(-2px);
-  color: var(--color-accent-hover);
-  border-color: var(--color-accent-hover);
+  color: var(--color-link-hover);
+  border-color: var(--color-link-hover);
 }
 
 .caseGrid {

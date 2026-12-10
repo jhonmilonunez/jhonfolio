@@ -47,7 +47,7 @@ button {
 }
 
 /* Visible keyboard focus: a 3px lavender ring, offset so it stays distinct
-   from filled orange buttons. The outline follows each element's own radius. */
+   from filled crimson buttons. The outline follows each element's own radius. */
 :focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 3px;

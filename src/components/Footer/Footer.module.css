@@ -35,7 +35,7 @@
   justify-content: center;
 }
 
-/* Contact buttons: Email is the filled orange action; the rest are neutral
+/* Contact buttons: Email is the filled crimson action; the rest are neutral
    controls with a functional boundary. */
 .social {
   display: flex;
@@ -92,7 +92,7 @@
 }
 
 .resumeLink {
-  color: var(--color-accent);
+  color: var(--color-link);
   font-weight: 700;
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
@@ -100,7 +100,7 @@
 }
 
 .resumeLink:hover {
-  color: var(--color-accent-hover);
+  color: var(--color-link-hover);
 }
 
 .fine {

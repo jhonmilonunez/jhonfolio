@@ -27,7 +27,7 @@ const OTHER_ROLES = [
     dates: "Aug 2023 – May 2026",
     location: "Vestal, NY",
     // Official logotype from Binghamton's branding toolkit: keep it unaltered.
-    logo: "/logos/binghamton-university.png",
+    logo: "/logos/binghamton-university-white.png",
     logoAlt: "Binghamton University, State University of New York",
     summary:
       "Maintained resident records and incident reports for 50+ students, documenting concerns and coordinating follow-up with university staff.",
