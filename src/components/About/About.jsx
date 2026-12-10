@@ -1,80 +1,75 @@
+import { useState } from 'react';
 import styles from './About.module.css';
 import TFTStatusCard from '../TFTStatusCard/TFTStatusCard';
 
-const COURSES = [
-  'Java Design Patterns',
-  'Object-Oriented Programming',
-  'Computer Networks',
-  'Science of Cybersecurity',
-  'Mobile Systems Security',
+// A short, focused skills list: what you'd defend in an interview. The full
+// tool inventory lives on the resume.
+const SKILLS = [
+  { group: 'Languages', items: ['JavaScript', 'TypeScript', 'Java', 'SQL'] },
+  { group: 'Frontend', items: ['React', 'React Native', 'Expo'] },
+  { group: 'Backend', items: ['Node.js', 'JAX-RS', 'PostgreSQL', 'Supabase'] },
+  { group: 'Delivery', items: ['Git', 'GitHub Actions', 'Docker', 'CI/CD'] },
 ];
 
-const OFF_CLOCK = ['The gym', 'Trying new recipes', 'Climbing in TFT'];
-
 function About() {
+  const [tftAvailable, setTftAvailable] = useState(true);
+
   return (
     <section id="about" className={styles.about}>
       <div className={styles.inner}>
-        <div className={styles.eyebrow} data-reveal="">
-          <span className={styles.eyebrowDot} aria-hidden="true" />
-          <span>a bit about me</span>
-        </div>
-
-        <div className={styles.bento}>
-          <div className={`${styles.tile} ${styles.pic}`} data-reveal="">
-            <img
-              className={styles.picImg}
-              src="/hero.jpg"
-              alt="Jhon Milo Nunez standing outdoors"
-            />
-          </div>
-
-          <div className={`${styles.tile} ${styles.intro}`} data-reveal="" data-delay="60">
-            <h2 className={styles.heading}>building apps with real use</h2>
+        <div className={styles.grid}>
+          <div className={styles.story} data-reveal="">
+            <h2 className={styles.heading}>About me</h2>
             <p className={styles.lead}>
-              a cs grad focused on full-stack and mobile work people can actually use day to day —
-              practical, and accessible to everyone.
+              I like owning a feature from the database to the screen: designing the schema, writing
+              the API, and polishing the interface until it&apos;s easy for anyone to use. My
+              cybersecurity background means I think about access control and failure cases early,
+              not after launch.
+            </p>
+            <p className={styles.lead}>
+              Outside of work you&apos;ll find me at the gym, trying new recipes, or climbing the
+              ranked ladder in Teamfight Tactics.
             </p>
           </div>
 
-          <div className={`${styles.tile} ${styles.course}`} data-reveal="" data-delay="120">
-            <div className={styles.label}>Coursework</div>
-            <div className={styles.chips}>
-              {COURSES.map((course) => (
-                <span key={course} className={styles.chip}>
-                  {course}
-                </span>
-              ))}
+          <div className={styles.side} data-reveal="" data-delay="80">
+            <div className={styles.card}>
+              <div className={styles.label}>Core skills</div>
+              <dl className={styles.skillGroups}>
+                {SKILLS.map(({ group, items }) => (
+                  <div key={group} className={styles.skillRow}>
+                    <dt className={styles.skillGroup}>{group}</dt>
+                    <dd className={styles.chips}>
+                      {items.map((item) => (
+                        <span key={item} className={styles.chip}>
+                          {item}
+                        </span>
+                      ))}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <div className={styles.card}>
+              <div className={styles.label}>Education</div>
+              <div className={styles.eduTitle}>B.S. Computer Science, Cybersecurity Track</div>
+              <div className={styles.eduBody}>Binghamton University · May 2026</div>
             </div>
           </div>
+        </div>
 
-          <div className={`${styles.tile} ${styles.edu}`} data-reveal="" data-delay="150">
-            <span className={styles.iconBox}>
-              <span className={styles.iconDiamond} />
-            </span>
-            <div>
-              <div className={styles.eduTitle}>Education</div>
-              <div className={styles.eduBody}>
-                B.S. Computer Science, Cybersecurity Track · Binghamton University · May 2026
-              </div>
+        <div className={`${styles.extras} ${tftAvailable ? '' : styles.extrasSolo}`}>
+          {tftAvailable && (
+            <div data-reveal="">
+              <TFTStatusCard compact onUnavailable={() => setTftAvailable(false)} />
             </div>
-          </div>
+          )}
 
-          <div className={`${styles.tile} ${styles.play}`} data-reveal="" data-delay="180">
-            <div className={styles.label}>Off the clock</div>
-            <ul className={styles.playList}>
-              {OFF_CLOCK.map((item) => (
-                <li key={item}>
-                  <span className={styles.playDot} aria-hidden="true" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className={styles.tft} data-reveal="" data-delay="210">
-            <TFTStatusCard compact />
-          </div>
+          <article className={`${styles.card} ${styles.gym}`} data-reveal="" data-delay="80">
+            {/* Placeholder until the gym card is designed. */}
+            <p className={styles.gymSoon}>Gym card coming soon!</p>
+          </article>
         </div>
       </div>
     </section>

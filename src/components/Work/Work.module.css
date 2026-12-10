@@ -222,3 +222,182 @@
     padding: 18px;
   }
 }
+
+/* --- Shared: small dated line above a role title --- */
+.kicker {
+  font: 500 0.82rem/1 var(--font-mono);
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+/* --- Project card --- */
+.caseCard {
+  padding: 28px;
+  background: var(--cream-card);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 24px;
+  box-shadow:
+    0 1px 2px rgba(61, 54, 42, 0.05),
+    0 24px 52px -34px rgba(122, 29, 23, 0.38);
+}
+
+.caseTop {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  align-items: center;
+}
+
+.tagline {
+  font: 400 1.05rem/1.5 var(--font-body);
+  color: var(--ink-body);
+  margin: 4px 0 14px;
+}
+
+.results {
+  display: flex;
+  gap: 36px;
+  margin: 4px 0 22px;
+}
+
+.result {
+  margin: 0;
+}
+
+.resultValue {
+  font: 600 1.9rem/1 var(--font-display);
+  color: var(--accent-deep);
+  margin-bottom: 6px;
+}
+
+.resultLabel {
+  margin: 0;
+  font: 500 0.85rem/1.3 var(--font-body);
+  color: var(--muted-3);
+}
+
+.links {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.linkPrimary,
+.linkSecondary {
+  display: inline-flex;
+  align-items: center;
+  padding: 11px 20px;
+  border-radius: 999px;
+  font: 700 0.92rem/1 var(--font-body);
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+
+.linkPrimary {
+  background: var(--accent);
+  color: #fbf2e2;
+}
+
+.linkPrimary:hover {
+  transform: translateY(-2px);
+  background: var(--accent-deep);
+}
+
+.linkSecondary {
+  border: 1.5px solid var(--hairline-12);
+  color: var(--accent-deep);
+}
+
+.linkSecondary:hover {
+  transform: translateY(-2px);
+  background: var(--accent-wash);
+}
+
+.caseGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 28px;
+  padding-top: 26px;
+  border-top: 1px solid var(--hairline-12);
+}
+
+.caseLabel {
+  font: 600 0.92rem/1 var(--font-body);
+  color: var(--accent-deep);
+  margin-bottom: 12px;
+}
+
+.caseText {
+  margin: 0;
+  font: 400 0.95rem/1.6 var(--font-body);
+  color: var(--ink-body);
+}
+
+/* Experience sits directly above Projects: avoid a double section gap. */
+.tight {
+  padding-bottom: 24px;
+}
+
+/* --- Small role card (non-engineering experience) --- */
+.smallCard {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: -10px;
+  padding: 20px 28px;
+  background: var(--cream-card);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 20px;
+  box-shadow:
+    0 1px 2px rgba(61, 54, 42, 0.05),
+    0 18px 40px -32px rgba(122, 29, 23, 0.35);
+}
+
+.smallHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.smallHead .kicker {
+  margin-bottom: 0;
+}
+
+.smallTitle {
+  font: 600 1.1rem/1.3 var(--font-display);
+  color: var(--ink);
+  margin: 0;
+}
+
+.smallText {
+  margin: 0;
+  font: 400 0.95rem/1.55 var(--font-body);
+  color: var(--ink-body);
+}
+
+/* Full-height logo column: logo centered both ways, divider runs the card's height. */
+.smallLogoWrap {
+  flex: 0 0 156px;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: -20px 0 -20px -28px;
+  padding: 20px 0;
+  border-right: 1px solid var(--hairline-12);
+}
+
+.smallLogo {
+  width: 108px;
+  height: auto;
+}
+
+.smallBody {
+  flex: 1 1 auto;
+  min-width: 0;
+}

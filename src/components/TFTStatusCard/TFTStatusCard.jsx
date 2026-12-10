@@ -44,7 +44,7 @@ function titleCase(value) {
   return value.charAt(0).toUpperCase() + value.slice(1).toLowerCase();
 }
 
-function TFTStatusCard({ compact = false }) {
+function TFTStatusCard({ compact = false, onUnavailable }) {
   const [status, setStatus] = useState('loading');
   const [rankData, setRankData] = useState(fallbackRank);
   const profile = getTftProfile();
@@ -66,7 +66,8 @@ function TFTStatusCard({ compact = false }) {
         setStatus('ready');
       } catch {
         if (!isMounted) return;
-        setStatus('fallback');
+        setStatus('unavailable');
+        onUnavailable?.();
       }
     }
 
@@ -86,12 +87,10 @@ function TFTStatusCard({ compact = false }) {
   const glow = glows[tierKey] ?? glows.UNRANKED;
   const isUnranked = tierKey === 'UNRANKED';
 
-  const caption =
-    status === 'loading'
-      ? 'fetching live rank…'
-      : status === 'ready'
-        ? 'live · Riot API'
-        : 'live API soon';
+  // No live data means no card: placeholder stats would misrepresent the rank.
+  if (status === 'unavailable') return null;
+
+  const caption = status === 'loading' ? 'Fetching live rank…' : 'Live · Riot API';
 
   return (
     <article className={`${styles.card} ${compact ? styles.compact : ''}`}>

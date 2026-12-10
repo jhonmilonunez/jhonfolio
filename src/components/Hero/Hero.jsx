@@ -1,4 +1,13 @@
 import styles from './Hero.module.css';
+import { RESUME_FILENAME, RESUME_URL } from '../../lib/resume';
+
+// Proof points shown under the pitch. Facts only: each one is backed by the
+// Experience or Projects sections below.
+const PROOF = [
+  { value: 'Barkada', label: 'Full-stack engineer, May 2026 – present' },
+  { value: 'Web + mobile', label: 'React, React Native, Java, and Node' },
+  { value: 'B.S. Computer Science', label: 'Binghamton University, Cybersecurity Track' },
+];
 
 function Hero() {
   return (
@@ -7,26 +16,28 @@ function Hero() {
         <div className={styles.copy} data-reveal="">
           <div className={styles.badge}>
             <span className={styles.badgeDot} aria-hidden="true" />
-            <span>based in nyc</span>
+            <span>Full-stack engineer · New York City</span>
           </div>
-          <h1 className={styles.title}>hey, i&apos;m jhon</h1>
-          <p className={styles.lead}>full-stack dev — web &amp; mobile</p>
+          <h1 className={styles.title}>I build web and mobile apps, end to end.</h1>
           <p className={styles.body}>
-            cs graduate from binghamton university (cybersecurity track), now a full-stack engineer
-            at barkada building in react native and supabase. i&apos;ve built apps end to end, from
-            java and node REST APIs and postgres to react and react native frontends, all while
-            making sure that standards of quality are met.
+            I&apos;m Jhon, a full-stack engineer at Barkada shipping features in React Native and
+            Supabase. Before that I built menYOU solo: a Java REST API, PostgreSQL, and a React
+            frontend, containerized with Docker and deployed to Render.
           </p>
           <div className={styles.actions}>
-            <a href="#work" className={styles.primary}>
+            <a href={RESUME_URL} download={RESUME_FILENAME} className={styles.primary}>
+              Download resume
+            </a>
+            <a href="#projects" className={styles.secondary}>
               See my work
             </a>
             <a
-              href="/resume/Nunez_JhonMilo_resume_Dec2026.pdf"
-              download
+              href="https://github.com/jhonmilonunez"
+              target="_blank"
+              rel="noopener noreferrer"
               className={styles.secondary}
             >
-              Download resume
+              GitHub
             </a>
           </div>
         </div>
@@ -41,6 +52,15 @@ function Hero() {
             />
           </div>
         </div>
+
+        <dl className={styles.proof} data-reveal="">
+          {PROOF.map((item) => (
+            <div key={item.value} className={styles.proofItem}>
+              <dt className={styles.proofValue}>{item.value}</dt>
+              <dd className={styles.proofLabel}>{item.label}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

@@ -4,10 +4,15 @@
 
 html {
   scroll-behavior: smooth;
+  /* No elastic bounce past the top/bottom: it drags the sticky header and hero
+     away from the edge. Background matches the header in case any is exposed. */
+  overscroll-behavior-y: none;
+  background: var(--cream-bg);
 }
 
 body {
   margin: 0;
+  overscroll-behavior-y: none;
   min-height: 100vh;
   background: var(--cream-bg);
   color: var(--ink-body);

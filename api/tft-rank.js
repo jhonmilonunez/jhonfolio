@@ -18,10 +18,12 @@ export default async function handler(req, res) {
   const gameName = String(req.query.gameName ?? '').trim();
   const tagLine = String(req.query.tagLine ?? '').trim();
 
+  // Errors are never cached, so a transient Riot failure recovers on the next request.
+  res.setHeader('Cache-Control', 'no-store');
+
   if (!apiKey) {
-    return res.status(500).json({
-      error: 'Missing RIOT_API_KEY environment variable.',
-    });
+    console.error('Missing RIOT_API_KEY environment variable.');
+    return res.status(500).json({ error: 'Rank service unavailable.' });
   }
 
   if (!gameName || !tagLine) {
@@ -54,6 +56,13 @@ export default async function handler(req, res) {
     const rankedEntry =
       entries.find((entry) => entry.queueType === 'RANKED_TFT') ?? null;
 
+    // Rank changes slowly: let Vercel's edge serve a cached copy for 5 minutes,
+    // then keep serving it for up to an hour while it refreshes in the background.
+    res.setHeader(
+      'Cache-Control',
+      'public, s-maxage=300, stale-while-revalidate=3600',
+    );
+
     if (!rankedEntry) {
       return res.status(200).json({
         tier: 'Unranked',
@@ -74,9 +83,9 @@ export default async function handler(req, res) {
       queueType: rankedEntry.queueType,
     });
   } catch (error) {
-    return res.status(500).json({
-      error: error.message,
-    });
+    // Keep Riot's response body in the server logs, not in the client response.
+    console.error(error.message);
+    return res.status(502).json({ error: 'Rank service unavailable.' });
   }
 }
 

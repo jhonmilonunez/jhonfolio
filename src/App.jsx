@@ -3,14 +3,14 @@ import styles from './App.module.css';
 import Header from './components/Header/Header';
 import Hero from './components/Hero/Hero';
 import About from './components/About/About';
+import Experience from './components/Experience/Experience';
 import Work from './components/Work/Work';
-import ResumeCTA from './components/ResumeCTA/ResumeCTA';
 import Footer from './components/Footer/Footer';
 
 const NAV = [
-  { id: 'work', label: 'Work' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'projects', label: 'Projects' },
   { id: 'about', label: 'About' },
-  { id: 'resume', label: 'Resume' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -71,12 +71,26 @@ function App() {
             best = id;
           }
         });
-        setActive(best);
+        setActive(atBottom() ? NAV[NAV.length - 1].id : best);
       },
       { threshold: [0, 0.2, 0.4, 0.6, 0.8, 1], rootMargin: '-25% 0px -45% 0px' },
     );
     sections.forEach((section) => io.observe(section));
-    return () => io.disconnect();
+
+    // The last section (Contact) is short and sits at the very bottom, so it can
+    // never scroll into the observer's band: highlight it once the page bottoms out.
+    function atBottom() {
+      return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    }
+    function onScroll() {
+      if (atBottom()) setActive(NAV[NAV.length - 1].id);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    return () => {
+      io.disconnect();
+      window.removeEventListener('scroll', onScroll);
+    };
   }, []);
 
   return (
@@ -91,9 +105,9 @@ function App() {
         <Header nav={NAV} active={active} />
         <main>
           <Hero />
+          <Experience />
           <Work />
           <About />
-          <ResumeCTA />
         </main>
         <Footer />
       </div>

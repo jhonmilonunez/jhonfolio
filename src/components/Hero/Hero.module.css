@@ -1,8 +1,8 @@
 .hero {
   scroll-margin-top: 84px;
-  /* pull under the sticky header: 64px row + 2px currant top rule */
-  margin-top: -66px;
-  padding: 172px 0 96px;
+  /* pull under the sticky header's 64px row */
+  margin-top: -64px;
+  padding: 156px 0 72px;
   background: var(--accent);
   position: relative;
   overflow: hidden;
@@ -13,7 +13,7 @@
   margin: 0 auto;
   padding: 0 var(--pad);
   display: flex;
-  gap: 72px;
+  gap: 40px 72px;
   align-items: center;
   flex-wrap: wrap;
 }
@@ -45,7 +45,7 @@
 }
 
 .title {
-  font: 600 4.5rem/1.04 var(--font-display);
+  font: 600 3.6rem/1.08 var(--font-display);
   letter-spacing: -0.02em;
   color: #fbf2e2;
   margin: 0 0 18px;
@@ -154,4 +154,31 @@
   object-fit: cover;
   object-position: center;
   transform: scale(140%) translateY(-52px)
+}
+
+/* --- Proof strip under the pitch --- */
+.proof {
+  flex: 1 1 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 8px 0 0;
+  border-top: 1px solid rgba(245, 234, 215, 0.22);
+  padding-top: 28px;
+  gap: 32px;
+}
+
+.proofItem {
+  margin: 0;
+}
+
+.proofValue {
+  font: 600 1.7rem/1.1 var(--font-display);
+  color: #fbf2e2;
+  margin-bottom: 6px;
+}
+
+.proofLabel {
+  margin: 0;
+  font: 400 0.92rem/1.5 var(--font-body);
+  color: var(--on-dark-soft);
 }

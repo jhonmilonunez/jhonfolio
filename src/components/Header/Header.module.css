@@ -3,7 +3,6 @@
   top: 0;
   z-index: 50;
   background: var(--cream-bg);
-  border-top: 2px solid var(--accent-deep);
   border-bottom: 1px solid var(--hairline-12);
 }
 
@@ -27,22 +26,22 @@
 
 .nav {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 32px;
   flex-wrap: wrap;
   justify-content: flex-end;
 }
 
-/* Serif, lowercase link with a mono section number — masthead style. */
+/* Serif nav link with an underline for the current section. */
 .link {
   display: inline-flex;
-  align-items: baseline;
-  gap: 8px;
   font: 500 1.02rem/1 var(--font-display);
   color: var(--ink-body);
   letter-spacing: 0.015em;
-  text-transform: lowercase;
-  padding-bottom: 3px;
+  /* Equal space above and below so the text is centered in the bar; the top
+     border is transparent and only balances the underline. */
+  padding: 3px 0;
+  border-top: 2px solid transparent;
   border-bottom: 2px solid transparent;
   transition:
     color 0.25s ease,
@@ -53,15 +52,23 @@
   color: var(--ink);
 }
 
-.num {
-  font: 600 0.68rem/1 var(--font-mono);
-  color: var(--accent);
-  letter-spacing: 0.04em;
-}
-
 .active {
   color: var(--ink);
   border-bottom-color: var(--accent);
+}
+
+.resume {
+  margin-left: 4px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fbf2e2;
+  font: 700 0.88rem/1 var(--font-body);
+  transition: background 0.25s ease;
+}
+
+.resume:hover {
+  background: var(--accent-deep);
 }
 
 @media (max-width: 560px) {

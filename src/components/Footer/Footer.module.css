@@ -84,3 +84,29 @@
   color: var(--muted);
 }
 
+
+.resumeRow {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+  color: var(--on-dark-soft);
+  font: 500 0.95rem/1 var(--font-body);
+}
+
+.resumeLink {
+  color: #fbf2e2;
+  text-decoration: underline;
+  text-decoration-color: rgba(245, 234, 215, 0.4);
+  text-underline-offset: 4px;
+}
+
+.resumeLink:hover {
+  text-decoration-color: currentColor;
+}
+
+.fine {
+  margin: 64px 0 0;
+  font: 400 0.82rem/1 var(--font-body);
+  color: rgba(240, 217, 211, 0.6);
+}

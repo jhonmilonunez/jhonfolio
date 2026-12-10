@@ -90,8 +90,7 @@
 .rankLabel {
   font: 500 0.68rem/1 var(--font-mono);
   color: var(--muted-warm);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   margin-bottom: 6px;
 }
 
@@ -148,8 +147,7 @@
 .statLabel {
   font: 500 0.68rem/1 var(--font-mono);
   color: var(--muted-warm);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   margin-bottom: 6px;
 }
 

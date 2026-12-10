@@ -47,9 +47,8 @@ app.get('/api/tft-rank', async (req, res) => {
   const tagLine = String(req.query.tagLine ?? '').trim();
 
   if (!apiKey) {
-    return res.status(500).json({
-      error: 'Missing RIOT_API_KEY in .env.local.',
-    });
+    console.error('Missing RIOT_API_KEY in .env.local.');
+    return res.status(500).json({ error: 'Rank service unavailable.' });
   }
 
   if (!gameName || !tagLine) {
@@ -102,9 +101,7 @@ app.get('/api/tft-rank', async (req, res) => {
   } catch (error) {
     console.error(error.message);
 
-    return res.status(500).json({
-      error: error.message,
-    });
+    return res.status(502).json({ error: 'Rank service unavailable.' });
   }
 });
 

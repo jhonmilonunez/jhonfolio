@@ -1,4 +1,5 @@
 import styles from './Header.module.css';
+import { RESUME_URL } from '../../lib/resume';
 
 function Header({ nav, active }) {
   return (
@@ -8,19 +9,19 @@ function Header({ nav, active }) {
           Jhon Milo Nunez
         </a>
         <nav className={styles.nav} aria-label="Primary">
-          {nav.map((item, index) => (
+          {nav.map((item) => (
             <a
               key={item.id}
               href={`#${item.id}`}
               className={`${styles.link} ${active === item.id ? styles.active : ''}`}
               aria-current={active === item.id ? 'true' : undefined}
             >
-              <span className={styles.num} aria-hidden="true">
-                {String(index + 1).padStart(2, '0')}
-              </span>
               {item.label}
             </a>
           ))}
+          <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className={styles.resume}>
+            Resume
+          </a>
         </nav>
       </div>
     </header>
