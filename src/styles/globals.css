@@ -7,15 +7,15 @@ html {
   /* No elastic bounce past the top/bottom: it drags the sticky header and hero
      away from the edge. Background matches the header in case any is exposed. */
   overscroll-behavior-y: none;
-  background: var(--cream-bg);
+  background: var(--color-bg);
 }
 
 body {
   margin: 0;
   overscroll-behavior-y: none;
   min-height: 100vh;
-  background: var(--cream-bg);
-  color: var(--ink-body);
+  background: var(--color-bg);
+  color: var(--color-text);
   font-family: var(--font-body);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -42,14 +42,15 @@ button {
 }
 
 ::selection {
-  background: var(--accent-wash);
-  color: var(--accent-deep);
+  background: color-mix(in srgb, var(--color-secondary) 40%, var(--color-bg));
+  color: var(--color-text);
 }
 
+/* Visible keyboard focus: a 3px lavender ring, offset so it stays distinct
+   from filled orange buttons. The outline follows each element's own radius. */
 :focus-visible {
-  outline: 3px solid rgba(168, 40, 31, 0.5);
+  outline: 3px solid var(--color-focus);
   outline-offset: 3px;
-  border-radius: 12px;
 }
 
 /* --- Scroll reveal (toggled by IntersectionObserver in App) --- */
@@ -62,34 +63,6 @@ button {
 [data-reveal='hidden'] {
   opacity: 0;
   transform: translateY(22px);
-}
-
-/* --- Ambient drifting blobs --- */
-@keyframes drift1 {
-  0% {
-    transform: translate(0, 0) scale(1);
-  }
-  100% {
-    transform: translate(46px, 32px) scale(1.08);
-  }
-}
-
-@keyframes drift2 {
-  0% {
-    transform: translate(0, 0) scale(1);
-  }
-  100% {
-    transform: translate(-40px, -30px) scale(1.07);
-  }
-}
-
-@keyframes drift3 {
-  0% {
-    transform: translate(0, 0) scale(1);
-  }
-  100% {
-    transform: translate(28px, -34px) scale(1.05);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

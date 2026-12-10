@@ -2,7 +2,12 @@ import styles from './Footer.module.css';
 import { RESUME_FILENAME, RESUME_URL } from '../../lib/resume';
 
 const socials = [
-  { label: 'Email', handle: 'jhonmilonunez@gmail.com', href: 'mailto:jhonmilonunez@gmail.com' },
+  {
+    label: 'Email',
+    handle: 'jhonmilonunez@gmail.com',
+    href: 'mailto:jhonmilonunez@gmail.com',
+    primary: true,
+  },
   { label: 'LinkedIn', handle: 'jhon-milo-nunez', href: 'https://www.linkedin.com/in/jhon-milo-nunez' },
   { label: 'GitHub', handle: 'jhonmilonunez', href: 'https://github.com/jhonmilonunez' },
 ];
@@ -10,7 +15,6 @@ const socials = [
 function Footer() {
   return (
     <footer id="contact" className={styles.footer}>
-      <div className={styles.glow} aria-hidden="true" />
       <div className={styles.inner}>
         <div data-reveal="">
           <h2 className={styles.heading}>Let&apos;s talk</h2>
@@ -26,7 +30,7 @@ function Footer() {
                 {...(item.href.startsWith('mailto:')
                   ? {}
                   : { target: '_blank', rel: 'noopener noreferrer' })}
-                className={styles.social}
+                className={`${styles.social} ${item.primary ? styles.socialPrimary : ''}`}
               >
                 <span className={styles.socialLabel}>{item.label}</span>
                 <span className={styles.socialHandle}>{item.handle}</span>

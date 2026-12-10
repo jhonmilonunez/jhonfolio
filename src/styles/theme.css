@@ -1,36 +1,60 @@
+/*
+ * Kiln: a single dark color system.
+ * These semantic tokens are the only raw color values on the site; components
+ * reference them by role. Orange marks the strongest action in each group,
+ * lavender is reserved for a role label and a notable metric.
+ *
+ * WCAG contrast (normal text, AA 4.5:1):
+ *   text / bg 16.91, text / surface 14.66, text / hero 12.73
+ *   text-muted / bg 10.24, / surface 8.88, / hero 7.71
+ *   accent / bg 8.77, / surface 7.60, / hero 6.60
+ *   on-accent / accent 8.77, on-accent / accent-hover 10.53
+ *   secondary / surface 7.36, / hero 6.39
+ *   control-border (non-text, 3:1) / bg 6.20, / surface 5.38, / hero 4.67
+ */
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
-  /* --- Cream surfaces --- */
-  --cream-bg: #F5EAD7;
-  --cream-card: #FBF2E2;
-  --cream-raised: #FFF8E8;
-  --cream-soft: #F0D9D3;
+  /* --- Surfaces --- */
+  --color-bg: #101419;
+  --color-surface: #1B222B;
+  --color-hero: #222C43;
 
-  /* --- Ink / text --- */
-  --ink: #2A251C;
-  --ink-2: #2A1A12;
-  --ink-body: #5C5446;
-  --muted: #8C8473;
-  --muted-warm: #8C7166;
-  --muted-3: #6F6657;
+  /* --- Borders: decorative separators vs. functional boundaries --- */
+  --color-border: #394451;
+  --color-control-border: #8997A7;
 
-  /* --- Hairlines --- */
-  --hairline: rgba(122, 29, 23, 0.08);
-  --hairline-12: rgba(122, 29, 23, 0.12);
+  /* --- Text --- */
+  --color-text: #F3F5F7;
+  --color-text-muted: #B8C2CD;
 
-  /* --- On dark (currant) --- */
-  --on-dark: #FBF2E2;
-  --on-dark-soft: #F0D9D3;
-  --on-dark-sage: #B5C5A4;
+  /* --- Action (orange) --- */
+  --color-accent: #FF995C;
+  --color-accent-hover: #FFB286;
+  --color-on-accent: #101419;
 
-  /* --- Currant theme accents --- */
-  --accent: #A8281F;
-  --accent-deep: #7A1D17;
-  --accent-wash: #FBE3DD;
-  --accent2: #95A684;
-  --accent2-deep: #5E7148;
-  --accent2-wash: #DDE5D2;
+  /* --- Secondary (lavender): role label, notable metric, focus --- */
+  --color-secondary: #AFA5FF;
+  --color-focus: #AFA5FF;
+
+  /* --- States --- */
+  --color-success: #77D3A4;
+  --color-warning: #F0CF71;
+  --color-error: #FF9098;
+
+  /* --- Charts (categorical, in order) --- */
+  --color-chart-1: #70B6FF;
+  --color-chart-2: #FFB454;
+  --color-chart-3: #CD9DF2;
+  --color-chart-4: #67D4BC;
+
+  /* --- Elevation: shadows mixed from the canvas so nothing glows --- */
+  --shadow-card:
+    0 1px 2px color-mix(in srgb, var(--color-bg) 60%, transparent),
+    0 18px 40px -26px color-mix(in srgb, var(--color-bg) 90%, transparent);
+  --shadow-raised:
+    0 1px 2px color-mix(in srgb, var(--color-bg) 70%, transparent),
+    0 14px 30px -16px color-mix(in srgb, var(--color-bg) 95%, transparent);
 
   /* --- Layout --- */
   --maxw: 1080px;
@@ -42,7 +66,7 @@
   --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
 
   font-family: var(--font-body);
-  color: var(--ink-body);
-  background-color: var(--cream-bg);
+  color: var(--color-text);
+  background-color: var(--color-bg);
   line-height: 1.6;
 }

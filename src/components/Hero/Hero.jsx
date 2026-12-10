@@ -18,24 +18,27 @@ function Hero() {
             <span className={styles.badgeDot} aria-hidden="true" />
             <span>Full-stack engineer · New York City</span>
           </div>
-          <h1 className={styles.title}>I build web and mobile apps, end to end.</h1>
+          <h1 className={styles.title}>
+            I build web and mobile apps, <span className={styles.nowrap}>end to end.</span>
+          </h1>
           <p className={styles.body}>
             I&apos;m Jhon, a full-stack engineer at Barkada shipping features in React Native and
             Supabase. Before that I built menYOU solo: a Java REST API, PostgreSQL, and a React
             frontend, containerized with Docker and deployed to Render.
           </p>
           <div className={styles.actions}>
-            <a href={RESUME_URL} download={RESUME_FILENAME} className={styles.primary}>
-              Download resume
-            </a>
-            <a href="#projects" className={styles.secondary}>
+            {/* Leads to Experience so visitors meet Barkada first. */}
+            <a href="#experience" className={styles.primary}>
               See my work
+            </a>
+            <a href={RESUME_URL} download={RESUME_FILENAME} className={styles.secondary}>
+              Download resume
             </a>
             <a
               href="https://github.com/jhonmilonunez"
               target="_blank"
               rel="noopener noreferrer"
-              className={styles.secondary}
+              className={styles.textLink}
             >
               GitHub
             </a>
@@ -43,7 +46,6 @@ function Hero() {
         </div>
 
         <div className={styles.portraitWrap} data-reveal="">
-          <div className={styles.portraitGlow} aria-hidden="true" />
           <div className={styles.portrait}>
             <img
               className={styles.portraitImg}

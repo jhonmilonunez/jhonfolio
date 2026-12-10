@@ -1,6 +1,13 @@
+/* Shared by the Experience and Projects sections. */
 .work {
   scroll-margin-top: 72px;
   padding: 96px 0;
+}
+
+/* Section bands: both sit on the page canvas; cards supply the graphite. */
+.onSurface,
+.onPaper {
+  background: var(--color-bg);
 }
 
 .inner {
@@ -13,35 +20,26 @@
   margin-bottom: 36px;
 }
 
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin-bottom: 16px;
-  font: 600 0.9rem/1 var(--font-body);
-  color: var(--accent-deep);
-}
-
-.eyebrowDot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 4px var(--accent-wash);
-}
-
 .heading {
   font: 500 2.7rem/1.12 var(--font-display);
   letter-spacing: -0.015em;
-  color: var(--ink);
+  color: var(--color-text);
   margin: 0;
 }
 
-/* --- Project cards --- */
 .cards {
   display: flex;
   flex-direction: column;
   gap: 28px;
+}
+
+/* --- White content surfaces --- */
+.card,
+.caseCard,
+.smallCard {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
 }
 
 .card {
@@ -50,14 +48,10 @@
   gap: 32px;
   align-items: center;
   padding: 28px;
-  background: var(--cream-card);
-  border: 1px solid rgba(255, 255, 255, 0.6);
   border-radius: 24px;
-  box-shadow:
-    0 1px 2px rgba(61, 54, 42, 0.05),
-    0 24px 52px -34px rgba(122, 29, 23, 0.38);
 }
 
+/* --- Screenshot preview: original product colors are left untouched --- */
 .preview {
   position: relative;
   flex: 1 1 340px;
@@ -66,12 +60,8 @@
   min-height: 262px;
   border-radius: 18px;
   overflow: hidden;
-  background: linear-gradient(140deg, #fbe3dd, #dde5d2);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-}
-
-.previewSage {
-  background: linear-gradient(140deg, #dde5d2, #fbe3dd);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
 }
 
 .previewImg {
@@ -89,54 +79,14 @@
   cursor: pointer;
   transition:
     transform 0.25s ease,
-    box-shadow 0.25s ease;
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
 }
 
-.previewLink:hover,
-.previewLink:focus-visible {
+.previewLink:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 30px -18px rgba(122, 29, 23, 0.45);
-}
-
-.urlLink {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-color: rgba(122, 29, 23, 0.35);
-  text-underline-offset: 3px;
-}
-
-.urlLink:hover {
-  text-decoration-color: currentColor;
-}
-
-.role {
-  opacity: 0.8;
-}
-
-.previewTex {
-  position: absolute;
-  inset: 0;
-  background-image: repeating-linear-gradient(135deg, rgba(122, 29, 23, 0.055) 0 13px, transparent 13px 26px);
-}
-
-.previewSage .previewTex {
-  background-image: repeating-linear-gradient(135deg, rgba(94, 113, 72, 0.07) 0 13px, transparent 13px 26px);
-}
-
-.previewLabel {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.previewLabel span {
-  font: 500 0.76rem/1 var(--font-mono);
-  color: var(--muted);
-  background: rgba(252, 248, 240, 0.78);
-  padding: 8px 13px;
-  border-radius: 999px;
+  border-color: var(--color-control-border);
+  box-shadow: var(--shadow-raised);
 }
 
 .body {
@@ -144,18 +94,36 @@
   min-width: 260px;
 }
 
+/* Small dated line above a role title. */
+.kicker {
+  font: 500 0.82rem/1 var(--font-mono);
+  color: var(--color-text-muted);
+  margin-bottom: 10px;
+}
+
 .cardTitle {
   font: 600 1.6rem/1.15 var(--font-display);
-  color: var(--ink);
+  color: var(--color-text);
   margin: 0 0 4px;
 }
 
 .urlLine {
   font: 500 0.85rem/1 var(--font-mono);
-  color: var(--muted);
+  color: var(--color-text-muted);
   margin-bottom: 12px;
 }
 
+.urlLink {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.urlLink:hover {
+  color: var(--color-accent-hover);
+}
+
+/* --- Technology labels: neutral --- */
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -168,17 +136,10 @@
   align-items: center;
   padding: 5px 12px;
   border-radius: 999px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
   font: 600 0.78rem/1 var(--font-body);
-}
-
-.tagAccent {
-  background: var(--accent-wash);
-  color: var(--accent-deep);
-}
-
-.tagAccent2 {
-  background: var(--accent2-wash);
-  color: var(--accent2-deep);
 }
 
 .points {
@@ -194,7 +155,7 @@
   position: relative;
   padding-left: 20px;
   font: 400 0.95rem/1.55 var(--font-body);
-  color: var(--ink-body);
+  color: var(--color-text-muted);
 }
 
 .points li::before {
@@ -205,40 +166,14 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--color-control-border);
   transform: translateY(-50%);
-}
-
-.points code {
-  font: 600 0.85em/1 var(--font-mono);
-  color: var(--accent-deep);
-  background: var(--accent-wash);
-  padding: 1px 5px;
-  border-radius: 5px;
-}
-
-@media (max-width: 720px) {
-  .card {
-    padding: 18px;
-  }
-}
-
-/* --- Shared: small dated line above a role title --- */
-.kicker {
-  font: 500 0.82rem/1 var(--font-mono);
-  color: var(--accent);
-  margin-bottom: 10px;
 }
 
 /* --- Project card --- */
 .caseCard {
   padding: 28px;
-  background: var(--cream-card);
-  border: 1px solid rgba(255, 255, 255, 0.6);
   border-radius: 24px;
-  box-shadow:
-    0 1px 2px rgba(61, 54, 42, 0.05),
-    0 24px 52px -34px rgba(122, 29, 23, 0.38);
 }
 
 .caseTop {
@@ -250,7 +185,7 @@
 
 .tagline {
   font: 400 1.05rem/1.5 var(--font-body);
-  color: var(--ink-body);
+  color: var(--color-text-muted);
   margin: 4px 0 14px;
 }
 
@@ -264,16 +199,33 @@
   margin: 0;
 }
 
+/* Lavender marks the one notable metric (the test count). Same box as
+   before so the row's layout is unchanged; the outline is decorative. */
+.evidence {
+  padding: 10px 14px;
+  margin: -10px 0;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+.evidence .resultValue {
+  color: var(--color-secondary);
+}
+
 .resultValue {
   font: 600 1.9rem/1 var(--font-display);
-  color: var(--accent-deep);
+  color: var(--color-text);
   margin-bottom: 6px;
 }
 
 .resultLabel {
   margin: 0;
   font: 500 0.85rem/1.3 var(--font-body);
-  color: var(--muted-3);
+  color: var(--color-text-muted);
+}
+
+.evidence .resultLabel {
+  color: var(--color-text);
 }
 
 .links {
@@ -286,32 +238,36 @@
 .linkSecondary {
   display: inline-flex;
   align-items: center;
-  padding: 11px 20px;
   border-radius: 999px;
   font: 700 0.92rem/1 var(--font-body);
   transition:
     transform 0.25s ease,
-    background 0.25s ease;
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .linkPrimary {
-  background: var(--accent);
-  color: #fbf2e2;
+  padding: 11px 20px;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 .linkPrimary:hover {
   transform: translateY(-2px);
-  background: var(--accent-deep);
+  background: var(--color-accent-hover);
 }
 
 .linkSecondary {
-  border: 1.5px solid var(--hairline-12);
-  color: var(--accent-deep);
+  padding: 9.5px 18.5px;
+  border: 1.5px solid var(--color-accent);
+  color: var(--color-accent);
 }
 
 .linkSecondary:hover {
   transform: translateY(-2px);
-  background: var(--accent-wash);
+  color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
 }
 
 .caseGrid {
@@ -320,24 +276,19 @@
   gap: 28px;
   margin-top: 28px;
   padding-top: 26px;
-  border-top: 1px solid var(--hairline-12);
+  border-top: 1px solid var(--color-border);
 }
 
 .caseLabel {
   font: 600 0.92rem/1 var(--font-body);
-  color: var(--accent-deep);
+  color: var(--color-text);
   margin-bottom: 12px;
 }
 
 .caseText {
   margin: 0;
   font: 400 0.95rem/1.6 var(--font-body);
-  color: var(--ink-body);
-}
-
-/* Experience sits directly above Projects: avoid a double section gap. */
-.tight {
-  padding-bottom: 24px;
+  color: var(--color-text-muted);
 }
 
 /* --- Small role card (non-engineering experience) --- */
@@ -347,12 +298,29 @@
   gap: 24px;
   margin-top: -10px;
   padding: 20px 28px;
-  background: var(--cream-card);
-  border: 1px solid rgba(255, 255, 255, 0.6);
   border-radius: 20px;
-  box-shadow:
-    0 1px 2px rgba(61, 54, 42, 0.05),
-    0 18px 40px -32px rgba(122, 29, 23, 0.35);
+}
+
+/* Full-height logo column: logo centered both ways, divider runs the card's height. */
+.smallLogoWrap {
+  flex: 0 0 156px;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: -20px 0 -20px -28px;
+  padding: 20px 0;
+  border-right: 1px solid var(--color-border);
+}
+
+.smallLogo {
+  width: 108px;
+  height: auto;
+}
+
+.smallBody {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .smallHead {
@@ -370,34 +338,18 @@
 
 .smallTitle {
   font: 600 1.1rem/1.3 var(--font-display);
-  color: var(--ink);
+  color: var(--color-text);
   margin: 0;
 }
 
 .smallText {
   margin: 0;
   font: 400 0.95rem/1.55 var(--font-body);
-  color: var(--ink-body);
+  color: var(--color-text-muted);
 }
 
-/* Full-height logo column: logo centered both ways, divider runs the card's height. */
-.smallLogoWrap {
-  flex: 0 0 156px;
-  align-self: stretch;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: -20px 0 -20px -28px;
-  padding: 20px 0;
-  border-right: 1px solid var(--hairline-12);
-}
-
-.smallLogo {
-  width: 108px;
-  height: auto;
-}
-
-.smallBody {
-  flex: 1 1 auto;
-  min-width: 0;
+@media (max-width: 720px) {
+  .card {
+    padding: 18px;
+  }
 }

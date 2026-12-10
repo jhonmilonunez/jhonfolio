@@ -19,7 +19,7 @@ const PROJECTS = [
       'Docker for a reproducible build and deploy to Render.',
     ],
     results: [
-      { value: '55', label: 'JUnit 5 tests' },
+      { value: '55', label: 'JUnit 5 tests', evidence: true },
       { value: 'Solo', label: 'design to deploy' },
       { value: 'Live', label: 'on Render' },
     ],
@@ -28,7 +28,7 @@ const PROJECTS = [
 
 function Work() {
   return (
-    <section id="projects" className={styles.work}>
+    <section id="projects" className={`${styles.work} ${styles.onPaper}`}>
       <div className={styles.inner}>
         <div className={styles.intro} data-reveal="">
           <h2 className={styles.heading}>Projects</h2>
@@ -57,10 +57,10 @@ function Work() {
                   <h3 className={styles.cardTitle}>{project.title}</h3>
                   <p className={styles.tagline}>{project.tagline}</p>
                   <div className={styles.tags}>
-                    {project.stack.map((tech, t) => (
+                    {project.stack.map((tech) => (
                       <span
                         key={tech}
-                        className={`${styles.tag} ${t % 2 === 0 ? styles.tagAccent : styles.tagAccent2}`}
+                        className={styles.tag}
                       >
                         {tech}
                       </span>
@@ -68,7 +68,10 @@ function Work() {
                   </div>
                   <dl className={styles.results}>
                     {project.results.map((r) => (
-                      <div key={r.label} className={styles.result}>
+                      <div
+                        key={r.label}
+                        className={`${styles.result} ${r.evidence ? styles.evidence : ''}`}
+                      >
                         <dt className={styles.resultValue}>{r.value}</dt>
                         <dd className={styles.resultLabel}>{r.label}</dd>
                       </div>

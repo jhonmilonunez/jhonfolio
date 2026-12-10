@@ -36,7 +36,7 @@ const OTHER_ROLES = [
 
 function Experience() {
   return (
-    <section id="experience" className={`${styles.work} ${styles.tight}`}>
+    <section id="experience" className={`${styles.work} ${styles.onSurface}`}>
       <div className={styles.inner}>
         <div className={styles.intro} data-reveal="">
           <h2 className={styles.heading}>Experience</h2>
@@ -76,10 +76,10 @@ function Experience() {
                   </a>
                 </div>
                 <div className={styles.tags}>
-                  {role.stack.map((tech, t) => (
+                  {role.stack.map((tech) => (
                     <span
                       key={tech}
-                      className={`${styles.tag} ${t % 2 === 0 ? styles.tagAccent : styles.tagAccent2}`}
+                      className={styles.tag}
                     >
                       {tech}
                     </span>

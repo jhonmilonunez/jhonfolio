@@ -1,22 +1,10 @@
+/* Contact: same paper as the page, separated by a light rule. */
 .footer {
   scroll-margin-top: 72px;
-  padding: 112px 0 56px;
-  background: var(--accent);
-  position: relative;
-  overflow: hidden;
-}
-
-.glow {
-  position: absolute;
-  bottom: -100px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 520px;
-  height: 340px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(201, 122, 92, 0.28), rgba(201, 122, 92, 0) 70%);
-  filter: blur(40px);
-  pointer-events: none;
+  padding: 104px 0 56px;
+  margin-top: 24px;
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border);
 }
 
 .inner {
@@ -24,19 +12,18 @@
   margin: 0 auto;
   padding: 0 var(--pad);
   text-align: center;
-  position: relative;
 }
 
 .heading {
   font: 500 2.9rem/1.12 var(--font-display);
   letter-spacing: -0.015em;
-  color: #fbf2e2;
+  color: var(--color-text);
   margin: 0 0 16px;
 }
 
 .body {
   font: 400 1.075rem/1.7 var(--font-body);
-  color: var(--on-dark-soft);
+  color: var(--color-text-muted);
   margin: 0 auto 34px;
   max-width: 46ch;
 }
@@ -48,65 +35,76 @@
   justify-content: center;
 }
 
+/* Contact buttons: Email is the filled orange action; the rest are neutral
+   controls with a functional boundary. */
 .social {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 2px;
-  padding: 14px 22px;
+  gap: 4px;
+  padding: 13px 22px;
   border-radius: 18px;
-  background: var(--cream-card);
-  border: 1px solid rgba(245, 234, 215, 0.9);
-  box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.18),
-    0 22px 44px -22px rgba(0, 0, 0, 0.5);
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-control-border);
   transition:
     transform 0.25s ease,
-    box-shadow 0.25s ease,
-    background 0.25s ease;
+    background 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .social:hover {
-  transform: translateY(-4px);
-  background: var(--cream-raised);
-  box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.2),
-    0 30px 56px -20px rgba(0, 0, 0, 0.6);
+  transform: translateY(-2px);
+  border-color: var(--color-text);
 }
 
 .socialLabel {
   font: 700 1rem/1 var(--font-body);
-  color: var(--accent-deep);
+  color: var(--color-text);
 }
 
 .socialHandle {
   font: 500 0.82rem/1 var(--font-mono);
-  color: var(--muted);
+  color: var(--color-text-muted);
 }
 
+.socialPrimary {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.socialPrimary:hover {
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+
+.socialPrimary .socialLabel,
+.socialPrimary .socialHandle {
+  color: var(--color-on-accent);
+}
 
 .resumeRow {
   display: flex;
   justify-content: center;
   gap: 12px;
   margin-top: 28px;
-  color: var(--on-dark-soft);
+  color: var(--color-text-muted);
   font: 500 0.95rem/1 var(--font-body);
 }
 
 .resumeLink {
-  color: #fbf2e2;
+  color: var(--color-accent);
+  font-weight: 700;
   text-decoration: underline;
-  text-decoration-color: rgba(245, 234, 215, 0.4);
+  text-decoration-thickness: 1.5px;
   text-underline-offset: 4px;
 }
 
 .resumeLink:hover {
-  text-decoration-color: currentColor;
+  color: var(--color-accent-hover);
 }
 
 .fine {
   margin: 64px 0 0;
   font: 400 0.82rem/1 var(--font-body);
-  color: rgba(240, 217, 211, 0.6);
+  color: var(--color-text-muted);
 }

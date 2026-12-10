@@ -2,8 +2,8 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--cream-bg);
-  border-bottom: 1px solid var(--hairline-12);
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .inner {
@@ -19,7 +19,7 @@
 
 .wordmark {
   font: 500 1.6rem/1 var(--font-display);
-  color: var(--ink);
+  color: var(--color-text);
   letter-spacing: 0.005em;
   white-space: nowrap;
 }
@@ -36,7 +36,7 @@
 .link {
   display: inline-flex;
   font: 500 1.02rem/1 var(--font-display);
-  color: var(--ink-body);
+  color: var(--color-text-muted);
   letter-spacing: 0.015em;
   /* Equal space above and below so the text is centered in the bar; the top
      border is transparent and only balances the underline. */
@@ -49,26 +49,26 @@
 }
 
 .link:hover {
-  color: var(--ink);
+  color: var(--color-text);
 }
 
 .active {
-  color: var(--ink);
-  border-bottom-color: var(--accent);
+  color: var(--color-text);
+  border-bottom-color: var(--color-text);
 }
 
 .resume {
   margin-left: 4px;
   padding: 9px 18px;
   border-radius: 999px;
-  background: var(--accent);
-  color: #fbf2e2;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
   font: 700 0.88rem/1 var(--font-body);
   transition: background 0.25s ease;
 }
 
 .resume:hover {
-  background: var(--accent-deep);
+  background: var(--color-accent-hover);
 }
 
 @media (max-width: 560px) {
