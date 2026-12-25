@@ -9,6 +9,8 @@ const KEEP_SECONDS = 60 * 60 * 24 * 30;
 const LIVE_FOR_MS = 60 * 60 * 1000;
 const MIN_KEY_LENGTH = 16;
 const MAX_BODY_LENGTH = 10_000;
+// Shorter than the app waits, so a slow save can't land after the app has moved on.
+const STORE_TIMEOUT_MS = 5_000;
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -64,6 +66,7 @@ async function redis({ url, token }, command) {
     method: 'POST',
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
     body: JSON.stringify(command),
+    signal: AbortSignal.timeout(STORE_TIMEOUT_MS),
   });
   if (!response.ok) throw new Error(`Redis ${command[0]} failed with ${response.status}`);
   return (await response.json()).result;

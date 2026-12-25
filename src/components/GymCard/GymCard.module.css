@@ -48,6 +48,7 @@
 .meta {
   font: 500 0.72rem/1.4 var(--font-mono);
   color: var(--color-text-muted);
+  overflow-wrap: anywhere;
 }
 
 .pill {

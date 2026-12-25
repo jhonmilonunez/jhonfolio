@@ -4,6 +4,8 @@ import styles from './GymCard.module.css';
 
 const LIVE_POLL_MS = 5_000;
 const IDLE_POLL_MS = 15_000;
+// Without news for this long, a workout can't be called live.
+const LIVE_FOR_MS = 60 * 60 * 1000;
 
 const SUFFIX = { reps: '', seconds: ' s', minutes: ' min' };
 
@@ -38,6 +40,7 @@ function useLiveWorkout() {
   useEffect(() => {
     let isMounted = true;
     let timer;
+    let loadedAt = 0;
 
     async function load() {
       clearTimeout(timer);
@@ -46,10 +49,14 @@ function useLiveWorkout() {
         const next = await fetchLiveWorkout();
         if (!isMounted) return;
         setData(next);
+        loadedAt = Date.now();
         isLive = Boolean(next?.live);
       } catch {
         // Keep what is shown. A failed first load leaves the placeholder.
         if (!isMounted) return;
+        if (Date.now() - loadedAt > LIVE_FOR_MS) {
+          setData((current) => current && { ...current, live: null });
+        }
       }
       clearTimeout(timer);
       if (!document.hidden) timer = setTimeout(load, isLive ? LIVE_POLL_MS : IDLE_POLL_MS);
