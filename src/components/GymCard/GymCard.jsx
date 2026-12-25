@@ -38,6 +38,20 @@ function describeDay(key) {
   });
 }
 
+const monthName = (key, year) => parseKey(key).toLocaleDateString('en-US', { month: 'short', year });
+
+/** The months with enough weeks to fit a name above them, and the column each starts in. */
+function monthLabels(days) {
+  const weeks = days.filter((_, index) => index % 7 === 0);
+  const starts = weeks.flatMap((key, week) =>
+    week === 0 || key.slice(0, 7) !== weeks[week - 1].slice(0, 7) ? [week] : [],
+  );
+  return starts
+    .map((week, index) => ({ week, span: (starts[index + 1] ?? weeks.length) - week }))
+    .filter(({ span }) => span >= 3)
+    .map(({ week, span }) => ({ name: monthName(weeks[week]), column: `${week + 1} / span ${span}` }));
+}
+
 /** Every day from the Monday `weeks - 1` weeks ago through today. */
 function recentDays(weeks, today) {
   const day = parseKey(today);
@@ -199,11 +213,12 @@ function Calendar({ live, last, days, unit }) {
             Currently training
           </h3>
         ) : (
-          <>
+          <div className={styles.count}>
             <h3 className={styles.title}>Gym</h3>
             <span className={styles.muted}>{plural(count, 'day')} in {weeks} weeks</span>
-          </>
+          </div>
         )}
+        <span className={styles.muted}>{monthName(today, 'numeric')}</span>
       </div>
       <div className={live ? styles.split : styles.whole}>
         <div
@@ -212,9 +227,15 @@ function Calendar({ live, last, days, unit }) {
           aria-label={`Trained on ${plural(count, 'day')} in the last ${weeks} weeks`}
           style={{ '--weeks': weeks }}
         >
-          {shown.map((key) => (
+          {monthLabels(shown).map(({ name, column }) => (
+            <span key={column} className={styles.month} style={{ gridColumn: column }}>
+              {name}
+            </span>
+          ))}
+          {shown.map((key, index) => (
             <span
               key={key}
+              style={{ gridRow: (index % 7) + 2, gridColumn: Math.floor(index / 7) + 1 }}
               className={
                 key === live?.date ? styles.now : trained.has(key) ? styles.trained : styles.day
               }
