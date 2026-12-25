@@ -7,10 +7,8 @@ const IDLE_POLL_MS = 15_000;
 // Without news for this long, a workout can't be called live.
 const LIVE_FOR_MS = 60 * 60 * 1000;
 
-// Fewer weeks beside a live set, so the squares stay readable on a phone.
-const WEEKS = 16;
-const LIVE_WEEKS = 8;
 const SLIDES = ['Calendar', 'Best lifts'];
+const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const SUFFIX = { reps: '', seconds: ' s', minutes: ' min' };
 
 const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
@@ -38,30 +36,25 @@ function describeDay(key) {
   });
 }
 
-const monthName = (key, year) => parseKey(key).toLocaleDateString('en-US', { month: 'short', year });
+const formatDate = (key, options) => parseKey(key).toLocaleDateString('en-US', options);
 
-/** The months with enough weeks to fit a name above them, and the column each starts in. */
-function monthLabels(days) {
-  const weeks = days.filter((_, index) => index % 7 === 0);
-  const starts = weeks.flatMap((key, week) =>
-    week === 0 || key.slice(0, 7) !== weeks[week - 1].slice(0, 7) ? [week] : [],
-  );
-  return starts
-    .map((week, index) => ({ week, span: (starts[index + 1] ?? weeks.length) - week }))
-    .filter(({ span }) => span >= 3)
-    .map(({ week, span }) => ({ name: monthName(weeks[week]), column: `${week + 1} / span ${span}` }));
+/** The first day of the month `offset` months from the one `key` is in. */
+function monthStart(key, offset) {
+  const day = parseKey(key);
+  return dateKey(new Date(day.getFullYear(), day.getMonth() + offset, 1));
 }
 
-/** Every day from the Monday `weeks - 1` weeks ago through today. */
-function recentDays(weeks, today) {
-  const day = parseKey(today);
-  day.setDate(day.getDate() - ((day.getDay() + 6) % 7) - (weeks - 1) * 7);
-  const keys = [];
-  while (dateKey(day) <= today) {
-    keys.push(dateKey(day));
-    day.setDate(day.getDate() + 1);
-  }
-  return keys;
+/** Every day of the month that starts on `start`. */
+function daysOf(start) {
+  const day = parseKey(start);
+  const count = new Date(day.getFullYear(), day.getMonth() + 1, 0).getDate();
+  return Array.from({ length: count }, (_, index) => `${start.slice(0, 8)}${String(index + 1).padStart(2, '0')}`);
+}
+
+function amountSuffix({ weight, amount }, measure) {
+  if (measure !== 'reps') return SUFFIX[measure];
+  if (weight !== null) return '';
+  return amount === 1 ? ' rep' : ' reps';
 }
 
 /** Polls while the tab is visible: faster during a workout. */
@@ -197,12 +190,33 @@ function Carousel({ children }) {
 }
 
 function Calendar({ live, last, days, unit }) {
+  // Months back from the current one. The app shares this month and the one before.
+  const [offset, setOffset] = useState(0);
+  const [openDate, setOpenDate] = useState(null);
+  // The day to focus again after closing its workout.
+  const [returnTo, setReturnTo] = useState(null);
+
   // The phone can already be on a later day than the visitor.
-  const today = [dateKey(new Date()), live?.date, last?.date].reduce((a, b) => (b > a ? b : a));
-  const weeks = live ? LIVE_WEEKS : WEEKS;
-  const shown = recentDays(weeks, today);
-  const trained = new Set(live ? [...days, live.date] : days);
-  const count = shown.filter((key) => trained.has(key)).length;
+  const today = [dateKey(new Date()), live?.date, last].reduce((a, b) => (b > a ? b : a));
+  const start = monthStart(today, offset);
+  const shown = daysOf(start);
+  const workouts = new Map(days.map((day) => [day.date, day]));
+  const count = shown.filter((key) => workouts.has(key) || key === live?.date).length;
+
+  const goTo = (next) => {
+    setOffset(next);
+    setReturnTo(null);
+  };
+  const open = (key) => {
+    setOpenDate(key);
+    setReturnTo(key);
+  };
+
+  // Deleted in the app while it was open here.
+  if (openDate && !workouts.has(openDate)) setOpenDate(null);
+  if (workouts.has(openDate)) {
+    return <Workout day={workouts.get(openDate)} unit={unit} onClose={() => setOpenDate(null)} />;
+  }
 
   return (
     <>
@@ -215,41 +229,126 @@ function Calendar({ live, last, days, unit }) {
         ) : (
           <div className={styles.count}>
             <h3 className={styles.title}>Gym</h3>
-            <span className={styles.muted}>{plural(count, 'day')} in {weeks} weeks</span>
+            <span className={styles.muted}>{plural(count, 'day')}</span>
           </div>
         )}
-        <span className={styles.muted}>{monthName(today, 'numeric')}</span>
+        <div className={styles.months}>
+          <button
+            type="button"
+            className={styles.arrow}
+            aria-label="Previous month"
+            disabled={offset === -1}
+            onClick={() => goTo(-1)}
+          >
+            ‹
+          </button>
+          <span className={styles.monthName} aria-live="polite">
+            {formatDate(start, { month: 'short', year: 'numeric' })}
+          </span>
+          <button
+            type="button"
+            className={styles.arrow}
+            aria-label="Next month"
+            disabled={offset === 0}
+            onClick={() => goTo(0)}
+          >
+            ›
+          </button>
+        </div>
       </div>
       <div className={live ? styles.split : styles.whole}>
-        <div
-          className={styles.calendar}
-          role="img"
-          aria-label={`Trained on ${plural(count, 'day')} in the last ${weeks} weeks`}
-          style={{ '--weeks': weeks }}
-        >
-          {monthLabels(shown).map(({ name, column }) => (
-            <span key={column} className={styles.month} style={{ gridColumn: column }}>
-              {name}
-            </span>
+        <div className={styles.calendar}>
+          {WEEKDAYS.map((name) => (
+            <abbr key={name} className={styles.weekday} title={name} aria-hidden="true">
+              {name[0]}
+            </abbr>
           ))}
-          {shown.map((key, index) => (
-            <span
-              key={key}
-              style={{ gridRow: (index % 7) + 2, gridColumn: Math.floor(index / 7) + 1 }}
-              className={
-                key === live?.date ? styles.now : trained.has(key) ? styles.trained : styles.day
-              }
-            />
-          ))}
+          {shown.map((key, index) => {
+            const isLive = key === live?.date;
+            const style = index === 0 ? { gridColumn: ((parseKey(key).getDay() + 6) % 7) + 1 } : undefined;
+            const className = [
+              styles.day,
+              workouts.has(key) && styles.trained,
+              key === today && styles.today,
+              isLive && styles.now,
+            ]
+              .filter(Boolean)
+              .join(' ');
+            return workouts.has(key) ? (
+              <button
+                key={key}
+                type="button"
+                className={className}
+                style={style}
+                autoFocus={key === returnTo}
+                aria-label={`See the workout from ${formatDate(key, { weekday: 'long', month: 'long', day: 'numeric' })}`}
+                onClick={() => open(key)}
+              >
+                {index + 1}
+              </button>
+            ) : (
+              <span key={key} className={className} style={style}>
+                {index + 1}
+              </span>
+            );
+          })}
         </div>
         {live && <LiveSet live={live} unit={unit} />}
       </div>
       <div className={styles.foot}>
-        {!live && last && <p className={styles.muted}>Last workout: {describeDay(last.date)}</p>}
+        {!live && last && (
+          <p className={styles.muted}>
+            Last workout:{' '}
+            {workouts.has(last) ? (
+              <button
+                type="button"
+                className={styles.link}
+                onClick={() => {
+                  goTo(last < monthStart(today, 0) ? -1 : 0);
+                  open(last);
+                }}
+              >
+                {describeDay(last)}
+              </button>
+            ) : (
+              describeDay(last)
+            )}
+          </p>
+        )}
         <p className={styles.muted}>
           Tracked with <strong>Bakal</strong>
         </p>
       </div>
+    </>
+  );
+}
+
+/** One day's workout, in place of the calendar. */
+function Workout({ day, unit, onClose }) {
+  const title = formatDate(day.date, { weekday: 'short', month: 'short', day: 'numeric' });
+  return (
+    <>
+      <div className={styles.head}>
+        <h3 className={styles.title}>{title}</h3>
+        <button type="button" className={styles.link} autoFocus onClick={onClose}>
+          Back to calendar
+        </button>
+      </div>
+      <ul className={styles.workout} tabIndex={0} aria-label={`Workout on ${title}`}>
+        {day.exercises.map(({ name, measure, sets, best }, index) => (
+          <li key={index} className={styles.exercise}>
+            <span className={styles.exerciseName}>{name}</span>
+            <span className={styles.result}>
+              <small>{plural(sets, 'set')}, best </small>
+              <span>
+                {best.weight !== null && `${best.weight} ${unit} × `}
+                {best.amount}
+                {amountSuffix(best, measure)}
+              </span>
+            </span>
+          </li>
+        ))}
+      </ul>
     </>
   );
 }
@@ -272,7 +371,7 @@ function LiveSet({ live, unit }) {
   }
 
   const { set, measure, gain } = exercise;
-  const suffix = measure === 'reps' && set.weight === null ? (set.amount === 1 ? ' rep' : ' reps') : SUFFIX[measure];
+  const suffix = amountSuffix(set, measure);
   return (
     <div className={styles.set}>
       <p className={styles.name}>{exercise.name}</p>

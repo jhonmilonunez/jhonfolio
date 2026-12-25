@@ -41,7 +41,7 @@ app.get('/health', (_req, res) => {
   res.json({ ok: true });
 });
 
-app.all('/api/live-workout', express.json(), liveWorkout);
+app.all('/api/live-workout', express.json({ limit: '300kb' }), liveWorkout);
 
 app.get('/api/tft-rank', async (req, res) => {
   const apiKey = process.env.RIOT_API_KEY;

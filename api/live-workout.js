@@ -8,11 +8,12 @@ const KEEP_SECONDS = 60 * 60 * 24 * 30;
 // A workout with no news for this long was probably left open, so it stops showing as live.
 const LIVE_FOR_MS = 60 * 60 * 1000;
 const MIN_KEY_LENGTH = 16;
-const MAX_BODY_LENGTH = 10_000;
+const MAX_BODY_LENGTH = 250_000;
 // A save makes two calls. Together they are shorter than the app waits, so a slow save can't land after the app has moved on.
 const STORE_TIMEOUT_MS = 3_000;
-// What the card has room for: 16 weeks and four lifts.
-const MAX_DAYS = 16 * 7;
+// What the card shows: two months of workouts and four lifts.
+const MAX_DAYS = 62;
+const MAX_EXERCISES = 15;
 const MAX_LIFTS = 4;
 
 export default async function handler(req, res) {
@@ -96,11 +97,28 @@ const isDate = (value) => {
 };
 const isWeight = (value) => Number.isFinite(value) && value >= 0 && value <= 10_000;
 
+const isMeasure = (value) => ['reps', 'seconds', 'minutes'].includes(value);
+const isSet = (set) =>
+  Boolean(set) && (set.weight === null || isWeight(set.weight)) && isCount(set.amount);
+const isDay = (day) =>
+  Boolean(day) &&
+  isDate(day.date) &&
+  Array.isArray(day.exercises) &&
+  day.exercises.length <= MAX_EXERCISES &&
+  day.exercises.every(
+    (exercise) =>
+      exercise &&
+      isText(exercise.name) &&
+      isMeasure(exercise.measure) &&
+      isCount(exercise.sets) &&
+      isSet(exercise.best),
+  );
+
 function parseSnapshot(body) {
   if (!body || typeof body !== 'object' || JSON.stringify(body).length > MAX_BODY_LENGTH) return null;
   const { live, last, days, lifts, unit } = body;
   if (unit !== 'lb' && unit !== 'kg') return null;
-  if (!Array.isArray(days) || days.length > MAX_DAYS || !days.every(isDate)) return null;
+  if (!Array.isArray(days) || days.length > MAX_DAYS || !days.every(isDay)) return null;
   if (!Array.isArray(lifts) || lifts.length > MAX_LIFTS) return null;
   if (!lifts.every((lift) => lift && isText(lift.name) && isWeight(lift.first) && isWeight(lift.best))) {
     return null;
@@ -109,20 +127,27 @@ function parseSnapshot(body) {
   const result = {
     live: null,
     last: null,
-    days,
+    days: days.map(({ date, exercises }) => ({
+      date,
+      exercises: exercises.map(({ name, measure, sets, best }) => ({
+        name,
+        measure,
+        sets,
+        best: { weight: best.weight, amount: best.amount },
+      })),
+    })),
     lifts: lifts.map(({ name, first, best }) => ({ name, first, best })),
     unit,
   };
   if (live) {
-    const { name, date, done, exercise, next } = live;
-    if (!isText(name) || !isDate(date) || !isCount(done)) return null;
+    const { date, done, exercise, next } = live;
+    if (!isDate(date) || !isCount(done)) return null;
     if (next !== null && !isText(next)) return null;
-    result.live = { name, date, done, exercise: null, next };
+    result.live = { date, done, exercise: null, next };
     if (exercise) {
       const { set, measure, gain } = exercise;
       if (!isText(exercise.name) || !isCount(exercise.done) || !isCount(exercise.planned)) return null;
-      if (!['reps', 'seconds', 'minutes'].includes(measure)) return null;
-      if (!set || !(set.weight === null || isWeight(set.weight)) || !isCount(set.amount)) return null;
+      if (!isMeasure(measure) || !isSet(set)) return null;
       if (gain !== null && !isWeight(gain)) return null;
       result.live.exercise = {
         name: exercise.name,
@@ -135,8 +160,8 @@ function parseSnapshot(body) {
     }
   }
   if (last) {
-    if (!isText(last.name) || !isDate(last.date)) return null;
-    result.last = { name: last.name, date: last.date };
+    if (!isDate(last)) return null;
+    result.last = last;
   }
   return result;
 }
