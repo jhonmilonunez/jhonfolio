@@ -226,7 +226,7 @@ function Calendar({ live, last, days, unit }) {
       <div className={styles.foot}>
         {!live && last && <p className={styles.muted}>Last workout: {describeDay(last.date)}</p>}
         <p className={styles.muted}>
-          Tracked with <strong>Bakal</strong>, my own app
+          Tracked with <strong>Bakal</strong>
         </p>
       </div>
     </>
