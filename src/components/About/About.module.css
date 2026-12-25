@@ -111,7 +111,7 @@
 }
 
 .extrasSolo {
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 560px);
 }
 
 /* Phones: story, then skills/education, then the personal row, all stacked. */

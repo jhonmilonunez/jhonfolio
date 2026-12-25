@@ -9,8 +9,11 @@ const KEEP_SECONDS = 60 * 60 * 24 * 30;
 const LIVE_FOR_MS = 60 * 60 * 1000;
 const MIN_KEY_LENGTH = 16;
 const MAX_BODY_LENGTH = 10_000;
-// Shorter than the app waits, so a slow save can't land after the app has moved on.
-const STORE_TIMEOUT_MS = 5_000;
+// A save makes two calls. Together they are shorter than the app waits, so a slow save can't land after the app has moved on.
+const STORE_TIMEOUT_MS = 3_000;
+// What the card has room for: 16 weeks and four lifts.
+const MAX_DAYS = 16 * 7;
+const MAX_LIFTS = 4;
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -41,7 +44,11 @@ export default async function handler(req, res) {
 
     const snapshot = parseSnapshot(req.body);
     if (!snapshot) return res.status(400).json({ error: 'Invalid workout.' });
-    const value = JSON.stringify({ ...snapshot, receivedAt: Date.now() });
+    // The app also sends when it is reopened. Without a change, that doesn't make a workout live again.
+    const saved = JSON.parse((await redis(store, ['GET', STORE_KEY])) ?? 'null');
+    const isSame = saved && JSON.stringify(saved.live) === JSON.stringify(snapshot.live);
+    const liveAt = isSame ? saved.liveAt : Date.now();
+    const value = JSON.stringify({ ...snapshot, liveAt });
     await redis(store, ['SET', STORE_KEY, value, 'EX', KEEP_SECONDS]);
     return res.status(200).json({ ok: true });
   } catch (error) {
@@ -54,8 +61,9 @@ async function read(res, store) {
   const saved = await redis(store, ['GET', STORE_KEY]);
   if (!saved) return res.status(200).json(null);
 
-  const { receivedAt, ...snapshot } = JSON.parse(saved);
-  if (Date.now() - receivedAt > LIVE_FOR_MS) snapshot.live = null;
+  const { liveAt, ...snapshot } = JSON.parse(saved);
+  // Also covers a missing time.
+  if (!(Date.now() - liveAt <= LIVE_FOR_MS)) snapshot.live = null;
   // Shared by every visitor, so many open tabs still cost one read every few seconds.
   res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=5');
   return res.status(200).json(snapshot);
@@ -81,42 +89,54 @@ function isSameKey(given, expected) {
 
 const isText = (value) => typeof value === 'string' && value.length > 0 && value.length <= 200;
 const isCount = (value) => Number.isInteger(value) && value >= 0 && value <= 100_000;
-const isDate = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value);
-const isWeight = (value) =>
-  value === null || (Number.isFinite(value) && value >= 0 && value <= 10_000);
+const isDate = (value) => {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const time = Date.parse(value);
+  return !Number.isNaN(time) && new Date(time).toISOString().slice(0, 10) === value;
+};
+const isWeight = (value) => Number.isFinite(value) && value >= 0 && value <= 10_000;
 
 function parseSnapshot(body) {
   if (!body || typeof body !== 'object' || JSON.stringify(body).length > MAX_BODY_LENGTH) return null;
-  const { live, last, streak, total, unit } = body;
-  if (!isCount(total) || (unit !== 'lb' && unit !== 'kg')) return null;
+  const { live, last, days, lifts, unit } = body;
+  if (unit !== 'lb' && unit !== 'kg') return null;
+  if (!Array.isArray(days) || days.length > MAX_DAYS || !days.every(isDate)) return null;
+  if (!Array.isArray(lifts) || lifts.length > MAX_LIFTS) return null;
+  if (!lifts.every((lift) => lift && isText(lift.name) && isWeight(lift.first) && isWeight(lift.best))) {
+    return null;
+  }
 
-  const result = { live: null, last: null, streak: null, total, unit };
+  const result = {
+    live: null,
+    last: null,
+    days,
+    lifts: lifts.map(({ name, first, best }) => ({ name, first, best })),
+    unit,
+  };
   if (live) {
-    const { name, done, planned, exercise } = live;
-    if (!isText(name) || !isCount(done) || !isCount(planned)) return null;
-    result.live = { name, done, planned, exercise: null };
+    const { name, date, done, exercise, next } = live;
+    if (!isText(name) || !isDate(date) || !isCount(done)) return null;
+    if (next !== null && !isText(next)) return null;
+    result.live = { name, date, done, exercise: null, next };
     if (exercise) {
-      const { sets, measure } = exercise;
-      if (!isText(exercise.name) || !isCount(exercise.planned)) return null;
+      const { set, measure, gain } = exercise;
+      if (!isText(exercise.name) || !isCount(exercise.done) || !isCount(exercise.planned)) return null;
       if (!['reps', 'seconds', 'minutes'].includes(measure)) return null;
-      if (!Array.isArray(sets) || sets.length > 100) return null;
-      if (!sets.every((set) => set && isWeight(set.weight) && isCount(set.amount))) return null;
+      if (!set || !(set.weight === null || isWeight(set.weight)) || !isCount(set.amount)) return null;
+      if (gain !== null && !isWeight(gain)) return null;
       result.live.exercise = {
         name: exercise.name,
         measure,
+        done: exercise.done,
         planned: exercise.planned,
-        sets: sets.map(({ weight, amount }) => ({ weight, amount })),
+        set: { weight: set.weight, amount: set.amount },
+        gain,
       };
     }
   }
   if (last) {
-    const { name, date, exercises, sets } = last;
-    if (!isText(name) || !isDate(date) || !isCount(exercises) || !isCount(sets)) return null;
-    result.last = { name, date, exercises, sets };
-  }
-  if (streak) {
-    if (!isCount(streak.days) || !isDate(streak.until)) return null;
-    result.streak = { days: streak.days, until: streak.until };
+    if (!isText(last.name) || !isDate(last.date)) return null;
+    result.last = { name: last.name, date: last.date };
   }
   return result;
 }
