@@ -193,14 +193,16 @@ function Calendar({ live, last, days, unit }) {
   return (
     <>
       <div className={styles.head}>
-        <h3 className={styles.title}>{live ? live.name : 'Gym'}</h3>
         {live ? (
-          <span className={styles.live}>
+          <h3 className={`${styles.title} ${styles.live}`}>
             <span className={styles.dot} aria-hidden="true" />
-            Training now
-          </span>
+            Currently training
+          </h3>
         ) : (
-          <span className={styles.muted}>{plural(count, 'day')} in {weeks} weeks</span>
+          <>
+            <h3 className={styles.title}>Gym</h3>
+            <span className={styles.muted}>{plural(count, 'day')} in {weeks} weeks</span>
+          </>
         )}
       </div>
       <div className={live ? styles.split : styles.whole}>
@@ -221,11 +223,12 @@ function Calendar({ live, last, days, unit }) {
         </div>
         {live && <LiveSet live={live} unit={unit} />}
       </div>
-      {!live && last && (
+      <div className={styles.foot}>
+        {!live && last && <p className={styles.muted}>Last workout: {describeDay(last.date)}</p>}
         <p className={styles.muted}>
-          Last workout: {last.name}, {describeDay(last.date)}
+          Tracked with <strong>Bakal</strong>, my own app
         </p>
-      )}
+      </div>
     </>
   );
 }
