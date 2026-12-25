@@ -114,19 +114,6 @@
   grid-template-columns: 1fr;
 }
 
-.gym {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.gymSoon {
-  margin: 0;
-  font: 500 1.15rem/1.4 var(--font-display);
-  color: var(--color-text-muted);
-  text-align: center;
-}
-
 /* Phones: story, then skills/education, then the personal row, all stacked. */
 @media (max-width: 720px) {
   .about {
@@ -154,9 +141,5 @@
   .skillRow {
     grid-template-columns: 1fr;
     gap: 8px;
-  }
-
-  .gym {
-    min-height: 140px;
   }
 }

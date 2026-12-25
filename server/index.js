@@ -3,6 +3,7 @@ import dotenv from 'dotenv';
 import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import liveWorkout from '../api/live-workout.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -39,6 +40,8 @@ app.use(
 app.get('/health', (_req, res) => {
   res.json({ ok: true });
 });
+
+app.all('/api/live-workout', express.json(), liveWorkout);
 
 app.get('/api/tft-rank', async (req, res) => {
   const apiKey = process.env.RIOT_API_KEY;

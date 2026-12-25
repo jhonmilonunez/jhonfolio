@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import styles from './About.module.css';
+import GymCard from '../GymCard/GymCard';
 import TFTStatusCard from '../TFTStatusCard/TFTStatusCard';
 
 // A short, focused skills list: what you'd defend in an interview. The full
@@ -66,10 +67,9 @@ function About() {
             </div>
           )}
 
-          <article className={`${styles.card} ${styles.gym}`} data-reveal="" data-delay="80">
-            {/* Placeholder until the gym card is designed. */}
-            <p className={styles.gymSoon}>Gym card coming soon!</p>
-          </article>
+          <div data-reveal="" data-delay="80">
+            <GymCard />
+          </div>
         </div>
       </div>
     </section>
