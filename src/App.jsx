@@ -14,9 +14,34 @@ const NAV = [
   { id: 'contact', label: 'Contact' },
 ];
 
+const MOVES = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+
 function App() {
   const rootRef = useRef(null);
   const [active, setActive] = useState(null);
+
+  // Arriving at a section, such as /#projects: it doesn't exist until this renders, so the
+  // browser can't jump to it. Stay on it while the live cards above load, until the visitor moves.
+  useEffect(() => {
+    const target = NAV.some(({ id }) => `#${id}` === window.location.hash)
+      ? document.getElementById(window.location.hash.slice(1))
+      : null;
+    // On Back and Forward, the browser returns to where the visitor was.
+    if (!target || performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
+
+    const jump = () => target.scrollIntoView({ behavior: 'instant' });
+    jump();
+    const resize = new ResizeObserver(jump);
+    resize.observe(document.body);
+    const stop = () => {
+      resize.disconnect();
+      clearTimeout(timer);
+      MOVES.forEach((type) => window.removeEventListener(type, stop));
+    };
+    const timer = setTimeout(stop, 5000);
+    MOVES.forEach((type) => window.addEventListener(type, stop, { passive: true }));
+    return stop;
+  }, []);
 
   // Scroll reveal: hide elements that start below the fold, reveal on entry.
   useEffect(() => {
