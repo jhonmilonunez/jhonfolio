@@ -51,8 +51,12 @@
       }
     </style>
     <script>
-      // Workouts logged in Safari wouldn't be in the app on the Home Screen, so on an iPhone only that one opens.
-      if (/iPhone|iPad|iPod/.test(navigator.userAgent) && !navigator.standalone) {
+      // Workouts logged in Safari wouldn't be in the app on the Home Screen, so there only that one opens.
+      // iPads call themselves a Macintosh, but have a touch screen.
+      const isApple =
+        /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+        (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+      if (isApple && !navigator.standalone) {
         document.documentElement.classList.add('installs');
         addEventListener('DOMContentLoaded', () => {
           const page = document.createElement('main');
@@ -65,7 +69,7 @@
           document.body.append(page);
         });
       } else {
-        for (const src of ["/bakal/try/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js","/bakal/try/_expo/static/js/web/__common-09eb77b5adba97329a873f74843131fd.js","/bakal/try/_expo/static/js/web/entry-aa51c865d611463af811806f5d11acbf.js"]) {
+        for (const src of ["/bakal/try/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js","/bakal/try/_expo/static/js/web/__common-09eb77b5adba97329a873f74843131fd.js","/bakal/try/_expo/static/js/web/entry-3c5300528d6e57cb500d745393e284d0.js"]) {
           const script = document.createElement('script');
           script.src = src;
           // In order, and after the page.
