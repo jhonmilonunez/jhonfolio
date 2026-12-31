@@ -36,7 +36,8 @@ h1{font:500 clamp(44px,6vw,60px)/1.05 var(--serif);letter-spacing:-.015em}
 .tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:26px}
 .tags span{padding:7px 12px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--soft);font:600 13px/1 Figtree,sans-serif}
 .go{display:flex;flex-wrap:wrap;gap:12px}
-.go button{font:700 16px/1 Figtree,sans-serif;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:99px;font-weight:700;border:1px solid var(--red);background:var(--red)}
+.go button,.go a{font:700 16px/1 Figtree,sans-serif;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:99px;font-weight:700;border:1px solid var(--red);background:var(--red)}
+.go a{background:none;border-color:var(--link);color:var(--link)}
 .hint{color:var(--soft);font-size:15px;margin-top:20px;max-width:32em}
 .phone{width:min(330px,82vw);padding:10px;border-radius:52px;background:#0a0c0f;border:2px solid #4b5666;box-shadow:0 30px 60px -24px #0009}
 .scr{position:relative;border-radius:41px;overflow:hidden;background:#14171C;padding-top:40px}
@@ -75,7 +76,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding
 <h1>Bakal</h1>
 <p class="lead">An iPhone workout tracker that suggests what to train, logs sets in a tap and keeps working with no signal.</p>
 <div class="tags" id="tags"></div>
-<div class="go"><button id="full">Open full screen</button></div>
+<div class="go"><button id="full">Open full screen</button><a href="https://github.com/jhonmilonunez/bakal" target="_blank" rel="noopener noreferrer">Source code</a></div>
 <p class="hint">This is the real app, running in your browser with sample workouts. Start a workout, add weight to a set and check it off. Nothing you do here leaves your browser.</p>
 </div>
 <div><div class="phone" id="phone"><button class="shut" id="shut">Close</button><div class="scr"><i></i><div class="app" id="app"><iframe id="bakal" src="/bakal/app/index.html" title="Bakal, with sample workouts"></iframe><div class="wait" id="wait"><img src="/bakal/icon.webp" alt=""><span>Loading Bakal</span></div></div></div></div>

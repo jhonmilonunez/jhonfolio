@@ -11,7 +11,7 @@ const PROJECTS = [
     href: '/bakal',
     internal: true,
     linkLabel: 'Try it',
-    repo: null,
+    repo: 'https://github.com/jhonmilonunez/bakal',
     image: '/bakal-preview.jpg',
     imageAlt: 'Bakal’s Today screen beside a new record in a workout',
     stack: ['React Native', 'Expo', 'TypeScript', 'SQLite', 'Node.js', 'tRPC', 'PostgreSQL', 'Supabase'],
