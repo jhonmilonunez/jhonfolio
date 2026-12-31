@@ -1,5 +1,15 @@
 {
   "framework": "vite",
   "buildCommand": "npm run build",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/bakal/try/:screen((?!_expo/|assets/)[^.]*)",
+      "destination": "/bakal/try/index.html"
+    },
+    {
+      "source": "/bakal/try",
+      "destination": "/bakal/try/index.html"
+    }
+  ]
 }
