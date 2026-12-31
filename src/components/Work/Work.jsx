@@ -2,7 +2,32 @@ import styles from './Work.module.css';
 
 // Project cards: what it is, how it's built, and technical highlights.
 // Set `repo` to the source URL to show a "Source code" link.
+// `internal` projects live on this site, so they open in the same tab.
 const PROJECTS = [
+  {
+    title: 'Bakal',
+    tagline: 'An offline-first iPhone workout tracker',
+    url: 'jhonmilonunez.vercel.app/bakal',
+    href: '/bakal',
+    internal: true,
+    linkLabel: 'Try it',
+    repo: null,
+    image: '/bakal-preview.jpg',
+    imageAlt: 'Bakal’s Today screen beside a new record in a workout',
+    stack: ['React Native', 'Expo', 'TypeScript', 'SQLite', 'Node.js', 'tRPC', 'PostgreSQL', 'Supabase'],
+    built:
+      'An Expo app that keeps every workout in SQLite on the phone, with optional backup through a Node.js and tRPC API to PostgreSQL.',
+    highlights: [
+      'Every set is saved the moment it is checked off, with or without a signal.',
+      'Records get their IDs on the device, so retrying a sync never creates a copy.',
+      'Suggestions for what to train next are worked out on the phone, with no server.',
+    ],
+    results: [
+      { value: '380', label: 'app tests', evidence: true },
+      { value: 'Offline', label: 'every core action' },
+      { value: 'Live', label: 'in your browser' },
+    ],
+  },
   {
     title: 'menYOU',
     tagline: 'A full-stack calorie tracker, built and deployed solo',
@@ -41,14 +66,13 @@ function Work() {
                 <a
                   className={`${styles.preview} ${styles.previewLink}`}
                   href={project.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Open ${project.title} (${project.url}) in a new tab`}
+                  {...(project.internal ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+                  aria-label={`Open ${project.title} (${project.url})${project.internal ? '' : ' in a new tab'}`}
                 >
                   <img
                     className={styles.previewImg}
                     src={project.image}
-                    alt={`${project.title} website preview`}
+                    alt={project.imageAlt ?? `${project.title} website preview`}
                     loading="lazy"
                   />
                 </a>
@@ -81,10 +105,9 @@ function Work() {
                     <a
                       className={styles.linkPrimary}
                       href={project.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      {...(project.internal ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
                     >
-                      Live site
+                      {project.linkLabel ?? 'Live site'}
                     </a>
                     {project.repo && (
                       <a

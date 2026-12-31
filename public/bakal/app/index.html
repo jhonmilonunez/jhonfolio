@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      // The app thinks it is at the top of its own website.
+      self.__base = location.pathname.replace(/\/(index\.html)?$/, '');
+      history.replaceState(null, '', self.__base + '/');
+      // The page around it is dark, so the app is too.
+      const ask = matchMedia.bind(window);
+      window.matchMedia = (query) =>
+        ask(query.includes('prefers-color-scheme') ? (query.includes('dark') ? 'all' : 'not all') : query);
+    </script>
+    <style>/* As on a phone. */ * { scrollbar-width: none }</style>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Bakal</title>
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript> You need to enable JavaScript to run this app. </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+  <script src="./_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js" defer></script><script src="./_expo/static/js/web/__common-747a522feae1d4b247b7a7986aaeb62e.js" defer></script><script src="./_expo/static/js/web/entry-bfaf9bea75eaf130090ac736b60b0a5c.js" defer></script>
+</body>
+</html>
